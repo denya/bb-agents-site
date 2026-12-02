@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agents for BB: a team of AI agents on any model</title>
-<meta name="description" content="Ask one agent for a whole team on Claude, Codex, Gemini or Grok. The agents start work, run routines and ask each other. You decide. A free BB plugin.">
+<meta name="description" content="Ask one agent for a whole team on Claude, Codex, Gemini or Grok. The agents work on their own, run routines and check each other's work, on any topic. A free BB plugin.">
 <link rel="canonical" href="https://bb-agents.denyamsk.com/">
 <meta name="theme-color" content="#181818">
 <meta name="color-scheme" content="dark">
@@ -46,7 +46,8 @@
       "applicationSubCategory": "AI assistant",
       "operatingSystem": "macOS, Windows, Linux",
       "softwareRequirements": "BB 0.50.1 or later (https://getbb.app)",
-      "softwareVersion": "0.3.3",
+      "softwareVersion": "0.4.7",
+      "releaseNotes": "https://bb-agents.denyamsk.com/releases",
       "license": "https://opensource.org/license/mit",
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -60,6 +61,9 @@
         "Background workers on Claude Code, Codex, Gemini, Grok or any BB provider",
         "Agents ask each other before they ask you",
         "Routines on a schedule or when a thread fails",
+        "Routines that open sites, sign in and fill forms on their own",
+        "A second model checks important results",
+        "Agents create new agents when you ask",
         "Board of all agents and Cmd+K agent switcher",
         "Plain files on your own computer"
       ],
@@ -88,6 +92,7 @@
       <a href="#features">Features</a>
       <a href="#install">Install</a>
       <a href="#compare">vs Grok Bot</a>
+      <a href="/releases">Releases</a>
       <a href="https://github.com/denya/bb-plugin-agents">GitHub</a>
     </nav>
     <a class="mob" href="#install">Install</a>
@@ -98,16 +103,16 @@
 <main id="main">
 <section class="hero center">
   <div class="wrap">
-    <a class="pill" href="https://getbb.app/marketplace/agents"><b>New</b> Agents 0.3.3 in the BB Marketplace →</a>
+    <a class="pill" href="/releases"><b>New</b> 0.4.7: agents set up new agents →</a>
     <h1>Your AI agents work.<br>You only decide.</h1>
-    <p class="lede">Ask one agent to set up a team. Give the team work. The agents start it, run routines and ask each other. Only money, messages to people and privacy come to you.</p>
+    <p class="lede">Ask one agent to set up a team, on any topic. Each agent runs on the model that suits its job. They split the work, check each other and come back with one answer.</p>
     <div class="btns">
       <a class="btn btn-main" href="https://getbb.app/marketplace/agents">Install from BB Marketplace</a>
       <a class="btn" href="https://github.com/denya/bb-plugin-agents">View on GitHub</a>
     </div>
     <p class="cmdline">Free · MIT licence · runs inside BB on your computer</p>
     <div class="stage">
-      <x-player data-n="board" data-f="0" data-alt="The Agents board in BB: a personal team and a product team, what each agent is doing and who waits on you" data-eager></x-player>
+      <x-player data-n="board" data-f="0" data-alt="The Agents board in BB: a personal team (Money, Family, Home, Car Sale, Groceries) and a product team, with what each agent is working on" data-eager></x-player>
     </div>
     <p class="providers"><span>Every agent and worker can run on</span> <b>Claude Code</b> <b>Codex</b> <b>Gemini</b> <b>Grok</b> <b>Cursor</b> <span>or any BB provider</span></p>
   </div>
@@ -124,7 +129,7 @@
       <li><h3>Ask</h3><p><q>Make me a product team for Tidepool: a CEO, a CTO, a developer, a designer and a security specialist.</q></p></li>
       <li><h3>Check the plan</h3><p>Floquet proposes each agent, its job and its model, from your model rules. Or say it: <q>CTO on Fable, security on Gemini Neon.</q></p></li>
       <li><h3>Say yes</h3><p>The agents appear in a new section of the sidebar, each with its own chat and memory.</p></li>
-      <li><h3>Give the first job</h3><p>Write to the CTO. It asks Dev and Security itself and comes back with one answer.</p></li>
+      <li><h3>Give the first job</h3><p>Write to the CTO. It asks the rest of the team itself and comes back with one answer.</p></li>
     </ol>
     <div class="stage">
       <x-player data-n="onboard" data-f="1,2,3" data-ts="6000,3000,5000" data-crop data-caps="Floquet proposes the team|You say yes|The team is ready" data-alt="Floquet's chat in BB: you ask for a product team, Floquet proposes five agents with their models and creates them"></x-player>
@@ -150,7 +155,7 @@
       <h2>One line in. A result card back.</h2>
       <p>Write or dictate in the agent's chat. It hands the work to a background thread and the result comes back to the same chat, with tables, charts and files.</p>
     </div>
-    <div class="stage"><x-player data-n="chat" data-f="0,1,2" data-ts="2000,6000,3000" data-crop data-caps="You ask Health|The answer with a chart|More work starts" data-alt="The Health agent's chat in BB: you ask how you slept and get a chart of hours per night"></x-player></div>
+    <div class="stage"><x-player data-n="chat" data-f="0,1,2" data-ts="2000,6000,3000" data-caps="You ask Home|The answer with a chart|More work runs" data-alt="The Home agent's chat in BB: you ask about electricity this autumn and get a chart of kWh per month"></x-player></div>
   </div>
 </section>
 
@@ -159,9 +164,9 @@
     <div class="sec-h">
       <span class="eyebrow">Agents ask each other</span>
       <h2>They ask each other first</h2>
-      <p>A question from work that another agent asked for goes to that agent, not to you. Each exchange folds into one line you can open.</p>
+      <p>You ask Money if a February trip fits the budget. Money asks Family what the trip costs, then answers you once. Each exchange folds into one line you can open.</p>
     </div>
-    <div class="stage"><x-player data-n="team" data-f="0,2,3" data-ts="2000,6000,6000" data-crop data-caps="You ask the CTO|It asks Dev and Security|One answer back" data-alt="The CTO agent's chat in BB: it asks Dev and Security, then answers you once"></x-player></div>
+    <div class="stage"><x-player data-n="team" data-f="0,1,2" data-ts="2000,6000,6000" data-caps="You ask Money|It asks Family|One answer back" data-alt="The Money agent's chat in BB: it asks the Family agent what a Lisbon trip costs, then answers that the trip fits the February budget"></x-player></div>
   </div>
 </section>
 
@@ -170,9 +175,9 @@
     <div class="sec-h">
       <span class="eyebrow">Background workers</span>
       <h2>The right model for each job</h2>
-      <p>Each piece of work runs as its own BB thread on the model your rules pick. Here Dev asks for release notes on Fable, a store banner on Codex and a second opinion on Gemini Neon. Every result shows its model.</p>
+      <p>Each piece of work runs as its own BB thread on the model your rules pick. Here the Product Manager asks for release notes on Fable, a store banner on Codex and a second opinion on Gemini Neon. The review finds a problem, so it asks the Code Architect for the fix by itself.</p>
     </div>
-    <div class="stage"><x-player data-n="models" data-f="0,1,2,3,4,5" data-ts="2000,4000,5000,5000,6000,5000" data-crop data-caps="You ask Dev|Three workers start|Notes · Fable|Banner · Codex|Review · Gemini|Dev acts on it" data-alt="The Dev agent's chat in BB with three results from Fable, GPT and Gemini Neon"></x-player></div>
+    <div class="stage"><x-player data-n="models" data-f="0,1,2,3,4,6" data-ts="2000,4000,5000,5000,6000,5000" data-caps="You ask the PM|Three workers start|Notes · Fable|Banner · Codex|Review · Gemini|It asks for the fix" data-alt="The Product Manager agent's chat in BB with three results from Fable, GPT and Gemini Neon, then a request to the Code Architect"></x-player></div>
   </div>
 </section>
 
@@ -181,10 +186,31 @@
     <div class="sec-h">
       <span class="eyebrow">Routines and background</span>
       <h2>Work that runs without you</h2>
-      <p>Ask in words for a routine: every morning, every Friday, or when a thread fails. A run that finds nothing leaves no card. The Background panel shows what runs now and what runs next.</p>
+      <p>Ask in words for a routine: every morning, every Friday, or when a thread fails. A routine does the work itself: it opens sites, signs in with your saved login, clicks and fills in forms. It tells you only what is new since the last run. The Background panel shows what runs now and what runs next.</p>
     </div>
-    <div class="stage"><x-player data-n="routines" data-phone data-pn="phone-routines-0" data-alt="The Health agent in BB with its routines: a daily sleep check and a Friday prescription check"></x-player></div>
-    <div class="stage"><x-player data-n="background" data-f="0,1" data-ts="3000,6000" data-caps="Family Hub's chat|Background work" data-alt="The Family Hub agent in BB with two hotel searches running in the background"></x-player></div>
+    <div class="stage"><x-player data-n="routines" data-phone data-pn="phone-routines-0" data-alt="The Car Sale agent in BB with its routines: a daily check of similar listings and a Friday list of viewings"></x-player></div>
+    <div class="stage"><x-player data-n="background" data-f="0,1" data-ts="3000,6000" data-caps="Family's chat|Background work" data-alt="The Family agent in BB with two hotel searches running in the background and a check-in routine next"></x-player></div>
+  </div>
+</section>
+
+<section class="sec" id="new">
+  <div class="wrap">
+    <div class="sec-h">
+      <span class="eyebrow">New in 0.4</span>
+      <h2>More work done without you</h2>
+      <p>Eight releases in one day, all about agents that finish the job on their own. <a href="/releases">Read the release log</a>.</p>
+    </div>
+    <ul class="feats">
+      <li><h3>Routines that act</h3><p>A routine opens sites, signs in with your saved login, clicks, fills in forms and runs scripts, the same as when you ask. Say “run it again” and it does.</p></li>
+      <li><h3>Only what is new</h3><p>Each routine run remembers what it already told you and reports only what changed since the last run.</p></li>
+      <li><h3>Agents create agents</h3><p>Tell an agent you need a new one. It creates it, gives it a section, an emoji and the folders it may use, and sets it up for you.</p></li>
+      <li><h3>Workers ask for a second opinion</h3><p>Background work can ask another agent directly, for example a re-check by Security. The answer comes straight back into that work.</p></li>
+      <li><h3>A second model checks</h3><p>Work about money, a client or something to publish can be checked by a second model before you see it. The card says what it found.</p></li>
+      <li><h3>Full answers between agents</h3><p>An agent gets another agent's answer whole, up to 30,000 characters, not a cut-off summary.</p></li>
+      <li><h3>Steps only you can do</h3><p>When work needs you to pay, sign or call someone, the agent does the rest and leaves one card with Done and Snooze.</p></li>
+      <li><h3>See everything at once</h3><p>Threads by agent, live steps in Background work, one summary across all agents, drag to reorder and one switch to pause all routines.</p></li>
+      <li class="soon"><h3>Coming soon: instant triggers</h3><p>An agent that wakes up the moment a message arrives in Telegram, WhatsApp or Gmail.</p></li>
+    </ul>
   </div>
 </section>
 
@@ -276,7 +302,7 @@
       <details><summary>Which AI models can the agents use?</summary><p>Any provider you have in BB: Claude Code, Codex, Gemini, Grok, Cursor and others. Each agent can have its own model, and your model-routing rules pick the model for each piece of background work.</p></details>
       <details><summary>Where is my data kept?</summary><p>On your computer, as plain files in <code>~/.bb/agents</code>. Shared memory is off unless you turn it on.</p></details>
       <details><summary>Do I need to write code to use it?</summary><p>No. You write or dictate to an agent in plain words. The agents work on money, family, health, trips or a product as well as on code.</p></details>
-      <details><summary>What can an agent do without asking me?</summary><p>Start background work, run its routines and ask other agents. Workers run in BB's <code>auto</code> permission mode by default; switch to <code>accept-edits</code> to approve each change. Money, messages to people and privacy always come to you.</p></details>
+      <details><summary>What can an agent do on its own?</summary><p>Most of the work. It starts background work on any model, runs routines that open sites and fill in forms, asks other agents and creates new agents when you tell it to. Steps only you can do, such as paying or signing, come to you as one card. One switch pauses all routines and work.</p></details>
     </div>
   </div>
 </section>
@@ -294,6 +320,7 @@
   <div class="wrap">
     <span>Agents for BB · MIT licence · Inspired by Grok Bot</span>
     <nav aria-label="Footer">
+      <a href="/releases">Releases</a>
       <a href="https://github.com/denya/bb-plugin-agents">GitHub</a>
       <a href="https://getbb.app/marketplace/agents">BB Marketplace</a>
       <a href="https://getbb.app">BB</a>
@@ -306,10 +333,12 @@
   <input type="text" placeholder="Type an agent or a topic…" aria-label="Search this page">
   <ul>
     <li data-k="floquet onboarding team create start"><a href="#start">Floquet · ask for a team<small>Get started</small></a></li>
-    <li data-k="health chat result chart"><a href="#features">Health · one chat per agent<small>Features</small></a></li>
-    <li data-k="cto dev security ask each other"><a href="#ask-each-other">CTO · agents ask each other<small>Features</small></a></li>
-    <li data-k="dev models fable codex gemini workers"><a href="#models">Dev · the right model for each job<small>Features</small></a></li>
+    <li data-k="home chat result chart"><a href="#features">Home · one chat per agent<small>Features</small></a></li>
+    <li data-k="money family ask each other"><a href="#ask-each-other">Money · agents ask each other<small>Features</small></a></li>
+    <li data-k="product manager pm models fable codex gemini workers"><a href="#models">Product Manager · the right model for each job<small>Features</small></a></li>
     <li data-k="routines background schedule"><a href="#routines">Routines and background<small>Features</small></a></li>
+    <li data-k="new 0.4 features"><a href="#new">New in 0.4<small>Features</small></a></li>
+    <li data-k="releases changelog version 0.4.7"><a href="/releases">Release log<small>Releases</small></a></li>
     <li data-k="switcher cmd k agent search"><a href="#switcher">Agent switcher, ⌘K<small>Features</small></a></li>
     <li data-k="install bb get"><a href="#install">Install BB and Agents<small>Install</small></a></li>
     <li data-k="grok compare"><a href="#compare">Agents vs Grok Bot<small>Compare</small></a></li>

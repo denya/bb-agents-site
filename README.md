@@ -14,6 +14,7 @@ The screenshots show a demo workspace with made-up agents and data.
 | Path | What it is |
 |---|---|
 | `src/index.html` | The page. `build.mjs` inlines `styles.css` into it. |
+| `src/releases.html` | The release log at `/releases`, one entry per version in plain words. Built the same way. |
 | `src/styles.css`, `src/app.js` | Styles and the small script (copy buttons, search). |
 | `src/img/`, `src/fonts/` | Screenshots (WebP) and the self-hosted font. |
 | `src/static/` | Files copied to the site root: `_headers`, `404.html`, `robots.txt`, `sitemap.xml`, icons, `og.png`. |

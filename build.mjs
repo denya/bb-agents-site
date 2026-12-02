@@ -2,7 +2,8 @@ import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 const src = new URL("./src/", import.meta.url).pathname, dist = new URL("./dist/", import.meta.url).pathname;
 await rm(dist, { recursive: true, force: true }); await mkdir(dist, { recursive: true });
 const css = (await readFile(src + "styles.css", "utf8")).replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s*\n\s*/g, "").replace(/\s*([{};:,>])\s*/g, "$1").replace(/;}/g, "}");
-let html = await readFile(src + "index.html", "utf8");
+for (const page of ["index", "releases"]) {
+let html = await readFile(`${src}${page}.html`, "utf8");
 html = html.replace(/<x-player ([^>]*)><\/x-player>/g, (_, attrs) => {
   const a = Object.fromEntries([...attrs.matchAll(/data-([a-z]+)(?:="([^"]*)")?/g)].map((m) => [m[1], m[2] ?? true]));
   const caps = (a.caps || "").split("|");
@@ -21,9 +22,10 @@ html = html.replace(/<x-player ([^>]*)><\/x-player>/g, (_, attrs) => {
   return `<div class="player"${fs.length > 1 ? " data-player" : ""}><div class="win${a.phone ? " ph" : ""}${a.crop ? " crop" : ""}${a.n === "onboard" ? " tall" : ""}"${a.crop ? ` style="--ar:${cw}/1520"` : ""}><div class="scr">${pics}</div></div>${steps}</div>`;
 });
 html = html.replace("/*CSS*/", css).replace(/<!--[\s\S]*?-->\n?/g, "");
-await writeFile(dist + "index.html", html);
+await writeFile(`${dist}${page}.html`, html);
+console.log("built", page, html.length, "bytes html");
+}
 await cp(src + "app.js", dist + "app.js");
 await cp(src + "f", dist + "f", { recursive: true });
 await cp(src + "fonts", dist + "fonts", { recursive: true });
 await cp(src + "static", dist, { recursive: true });
-console.log("built", html.length, "bytes html");

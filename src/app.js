@@ -48,7 +48,9 @@
   });
 
   // Cmd+K on the page: jump to a section by agent or topic
-  const dlg = $("dialog.k"), inp = $("input", dlg), items = $$("li", dlg);
+  const dlg = $("dialog.k");
+  if (!dlg) return;
+  const inp = $("input", dlg), items = $$("li", dlg);
   let sel = 0;
   const visible = () => items.filter((li) => !li.hidden);
   const mark = () => { visible().forEach((li, k) => { $("a", li).classList.toggle("sel", k === sel); }); };

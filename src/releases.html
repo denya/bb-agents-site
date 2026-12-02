@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release log: Agents for BB</title>
+<meta name="description" content="What changed in each version of Agents for BB, in plain words. Latest: 0.4.7, 2 December 2026.">
+<link rel="canonical" href="https://bb-agents.denyamsk.com/releases">
+<meta name="theme-color" content="#181818">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agents for BB">
+<meta property="og:url" content="https://bb-agents.denyamsk.com/releases">
+<meta property="og:title" content="Release log: Agents for BB">
+<meta property="og:description" content="What changed in each version of Agents for BB, in plain words.">
+<meta property="og:image" content="https://bb-agents.denyamsk.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>/*CSS*/</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Agents <span>for BB</span></a>
+    <nav class="nav" aria-label="Page">
+      <a href="/#start">Get started</a>
+      <a href="/#features">Features</a>
+      <a href="/#install">Install</a>
+      <a href="/#compare">vs Grok Bot</a>
+      <a href="/releases" aria-current="page">Releases</a>
+      <a href="https://github.com/denya/bb-plugin-agents">GitHub</a>
+    </nav>
+    <a class="mob" href="/#install">Install</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="rel-top">
+  <div class="narrow">
+    <span class="eyebrow">Release log</span>
+    <h1>What changed in Agents</h1>
+    <p>Each version in plain words, newest first. The full technical list is in the <a href="https://github.com/denya/bb-plugin-agents/blob/main/CHANGELOG.md">changelog on GitHub</a>.</p>
+    <ol class="rel">
+      <li id="v0.4.7">
+        <div class="v">0.4.7<small>2 Dec 2026</small></div>
+        <div>
+          <h2>Agents set up the agents you ask for</h2>
+          <ul>
+            <li>When you tell an agent to create another agent, it also gives the new agent the folders and projects it may use.</li>
+            <li>An agent finishes setting up the agent it created for you: section, emoji, helpers, tags and notes. You no longer need a terminal for it.</li>
+            <li>An agent can sign in to a site with your saved login when another agent asks it to, so shared work no longer stops at a login page.</li>
+            <li>Stricter safety checks on routines that read your data.</li>
+          </ul>
+        </div>
+      </li>
+      <li id="v0.4.6">
+        <div class="v">0.4.6<small>2 Dec 2026</small></div>
+        <div>
+          <h2>Run a routine again when you ask</h2>
+          <ul>
+            <li>Ask an agent to run one of its routines again, and it runs it now instead of waiting for the next time.</li>
+            <li>More safety checks on what routines may do by themselves.</li>
+          </ul>
+        </div>
+      </li>
+      <li id="v0.4.5">
+        <div class="v">0.4.5<small>2 Dec 2026</small></div>
+        <div>
+          <h2>Full answers between agents</h2>
+          <ul>
+            <li>When one agent asks another, the answer arrives whole, up to 30,000 characters. Before, long answers were cut at 1,500.</li>
+            <li>When you tell an agent to ask another agent, the request always goes through, even after a busy few minutes between them.</li>
+            <li>Safety fixes for routines that read your data.</li>
+          </ul>
+        </div>
+      </li>
+      <li id="v0.4.4">
+        <div class="v">0.4.4<small>2 Dec 2026</small></div>
+        <div>
+          <h2>Routines that do the work</h2>
+          <ul>
+            <li>A routine now works like the agent does when you ask it directly: it opens sites, signs in, clicks, fills in forms and runs scripts.</li>
+            <li>Tell an agent to create a new agent, and it does, with a section and an emoji of your choice.</li>
+          </ul>
+        </div>
+      </li>
+      <li id="v0.4.3">
+        <div class="v">0.4.3<small>2 Dec 2026</small></div>
+        <div>
+          <h2>Routines report only what is new</h2>
+          <ul>
+            <li>Each routine run remembers what it already told you and reports only what changed. A run with nothing new stays quiet.</li>
+            <li>Open an agent with new messages and the chat starts at the first unread one.</li>
+            <li>Reading back through a chat no longer jumps when new messages arrive, and a message you open stays where you clicked it.</li>
+            <li>A request between agents counts as done only when all the work for it has finished.</li>
+          </ul>
+        </div>
+      </li>
+      <li id="v0.4.2">
+        <div class="v">0.4.2<small>2 Dec 2026</small></div>
+        <div>
+          <h2>Background work asks other agents itself</h2>
+          <ul>
+            <li>Background work can ask another agent directly, for example for a re-check by Security. The answer comes back into the same work.</li>
+            <li>Work threads read like a person's report: plain text, no technical status lines.</li>
+            <li>A full security review of 0.4.1, with every finding fixed.</li>
+            <li>The “N new” line stays in place while a chat loads, on desktop and on phone.</li>
+          </ul>
+        </div>
+      </li>
+      <li id="v0.4.1">
+        <div class="v">0.4.1<small>2 Dec 2026</small></div>
+        <div>
+          <h2>Second checks, steps only you can do, Threads by agent</h2>
+          <ul>
+            <li>A second model can check work about money, a client or something to publish before you see the result. The card says what it found.</li>
+            <li>When work needs a step only you can do, such as paying or signing, the agent does the rest and leaves one card with Done and Snooze.</li>
+            <li>Threads by agent: one chip per agent shows its work and threads, grouped by project.</li>
+            <li>Background work shows what each running job is doing right now.</li>
+            <li>One summary across all agents: what waits on you, what was done in the last day and what runs next.</li>
+            <li>Drag agents to reorder them, and pause the routines and work of one agent or all of them with one switch.</li>
+            <li>On a phone, bigger header buttons, and short results arrive as text in the chat instead of a link.</li>
+          </ul>
+        </div>
+      </li>
+      <li id="v0.4.0">
+        <div class="v">0.4.0<small>2 Dec 2026</small></div>
+        <div>
+          <h2>Clearer teamwork between agents</h2>
+          <ul>
+            <li>Every request between agents goes the same way: sent, accepted, answered. A request that needs no reply closes with one grey line.</li>
+            <li>Each agent can own a few subjects, so questions reach the right agent.</li>
+            <li>An agent sees the work it handed to others in the last 6 hours and how far each piece has got.</li>
+            <li>Faster chat views and a long list of small fixes.</li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Try the latest version</h2>
+    <p>Agents updates from the BB Marketplace like any other plugin.</p>
+    <div class="btns"><a class="btn btn-main" href="https://getbb.app/marketplace/agents">Install from BB Marketplace</a><a class="btn" href="/#install">How to install</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Agents for BB · MIT licence · Inspired by Grok Bot</span>
+    <nav aria-label="Footer">
+      <a href="/releases">Releases</a>
+      <a href="https://github.com/denya/bb-plugin-agents">GitHub</a>
+      <a href="https://getbb.app/marketplace/agents">BB Marketplace</a>
+      <a href="https://getbb.app">BB</a>
+      <a href="https://github.com/denya/bb-plugin-agents/blob/main/LICENSE">Licence</a>
+    </nav>
+  </div>
+</footer>
+<script src="/app.js" defer></script>
+</body>
+</html>
