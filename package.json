@@ -1,0 +1,16 @@
+{
+  "name": "bb-agents-site",
+  "private": true,
+  "type": "module",
+  "description": "Landing page for the Agents BB plugin: bb-agents.denyamsk.com",
+  "scripts": {
+    "build": "node build.mjs",
+    "lint": "biome lint .",
+    "preview": "node build.mjs && wrangler dev",
+    "deploy": "node build.mjs && wrangler deploy"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.8",
+    "wrangler": "^4"
+  }
+}
