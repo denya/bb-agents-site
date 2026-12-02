@@ -90,6 +90,7 @@
       <a href="#compare">vs Grok Bot</a>
       <a href="https://github.com/denya/bb-plugin-agents">GitHub</a>
     </nav>
+    <a class="mob" href="#install">Install</a>
     <button class="kbtn" type="button" data-openk aria-label="Search this page"><span class="modk">⌘</span>K</button>
   </div>
 </header>
@@ -120,21 +121,21 @@
       <p>You do not build agents by hand. Your first agent, Floquet, builds them for you: tell it what team you need and which models you trust for what.</p>
     </div>
     <ol class="onb">
-      <li><h3>Ask</h3><p><q>Make me a product team: a CEO, a CTO on Fable, a developer on Opus, a designer, and security on Gemini Neon.</q></p></li>
-      <li><h3>Check the plan</h3><p>Floquet proposes each agent, its job and its model, following your model rules.</p></li>
+      <li><h3>Ask</h3><p><q>Make me a product team for Tidepool: a CEO, a CTO, a developer, a designer and a security specialist.</q></p></li>
+      <li><h3>Check the plan</h3><p>Floquet proposes each agent, its job and its model, from your model rules. Or say it: <q>CTO on Fable, security on Gemini Neon.</q></p></li>
       <li><h3>Say yes</h3><p>The agents appear in a new section of the sidebar, each with its own chat and memory.</p></li>
       <li><h3>Give the first job</h3><p>Write to the CTO. It asks Dev and Security itself and comes back with one answer.</p></li>
     </ol>
     <div class="stage">
-      <x-player data-n="onboard" data-f="0,1,2,3,4" data-caps="You ask Floquet|It proposes the team|You say yes|The team is ready|It shows on the Board" data-alt="Floquet's chat in BB: you ask for a product team, Floquet proposes five agents with their models and creates them"></x-player>
+      <x-player data-n="onboard" data-f="1,2,3" data-ts="6000,3000,5000" data-crop data-caps="Floquet proposes the team|You say yes|The team is ready" data-alt="Floquet's chat in BB: you ask for a product team, Floquet proposes five agents with their models and creates them"></x-player>
     </div>
     <table class="models">
       <caption>The model layout from the example. Change it with one message.</caption>
       <thead><tr><th scope="col">Agent</th><th scope="col">Job</th><th scope="col">Model</th></tr></thead>
       <tbody>
-        <tr><td>CTO</td><td>Architecture, release decisions</td><td>Claude Fable 5.2</td></tr>
         <tr><td>CEO</td><td>What each release is for</td><td>Claude Opus 5.5</td></tr>
-        <tr><td>Dev</td><td>Code in background threads</td><td>Claude Opus 5.5, or a cheaper model</td></tr>
+        <tr><td>CTO</td><td>Architecture, release decisions</td><td>Claude Fable 5.2</td></tr>
+        <tr><td>Dev</td><td>Code in background threads</td><td>Claude Opus 5.5</td></tr>
         <tr><td>Designer</td><td>Screens, checked at phone width</td><td>Claude Opus 5.5</td></tr>
         <tr><td>Security</td><td>Independent reviews before release</td><td>Gemini 4 Neon</td></tr>
       </tbody>
@@ -149,7 +150,7 @@
       <h2>One line in. A result card back.</h2>
       <p>Write or dictate in the agent's chat. It hands the work to a background thread and the result comes back to the same chat, with tables, charts and files.</p>
     </div>
-    <div class="stage"><x-player data-n="chat" data-f="0,1,2" data-caps="You ask Health|The answer with a chart|More work starts" data-alt="The Health agent's chat in BB: you ask how you slept and get a chart of hours per night"></x-player></div>
+    <div class="stage"><x-player data-n="chat" data-f="0,1,2" data-ts="2000,6000,3000" data-crop data-caps="You ask Health|The answer with a chart|More work starts" data-alt="The Health agent's chat in BB: you ask how you slept and get a chart of hours per night"></x-player></div>
   </div>
 </section>
 
@@ -160,7 +161,7 @@
       <h2>They ask each other first</h2>
       <p>A question from work that another agent asked for goes to that agent, not to you. Each exchange folds into one line you can open.</p>
     </div>
-    <div class="stage"><x-player data-n="team" data-f="0,1,2,3" data-caps="You ask the CTO|It asks Dev and Security|The exchange, opened|One answer back" data-alt="The CTO agent's chat in BB: it asks Dev and Security, then answers you once"></x-player></div>
+    <div class="stage"><x-player data-n="team" data-f="0,2,3" data-ts="2000,6000,6000" data-crop data-caps="You ask the CTO|It asks Dev and Security|One answer back" data-alt="The CTO agent's chat in BB: it asks Dev and Security, then answers you once"></x-player></div>
   </div>
 </section>
 
@@ -171,7 +172,7 @@
       <h2>The right model for each job</h2>
       <p>Each piece of work runs as its own BB thread on the model your rules pick. Here Dev asks for release notes on Fable, a store banner on Codex and a second opinion on Gemini Neon. Every result shows its model.</p>
     </div>
-    <div class="stage"><x-player data-n="models" data-f="0,1,2,3,4,5" data-caps="You ask Dev|Three workers start|Notes · Fable|Banner · Codex|Review · Gemini|Dev acts on it" data-alt="The Dev agent's chat in BB with three results from Fable, GPT and Gemini Neon"></x-player></div>
+    <div class="stage"><x-player data-n="models" data-f="0,1,2,3,4,5" data-ts="2000,4000,5000,5000,6000,5000" data-crop data-caps="You ask Dev|Three workers start|Notes · Fable|Banner · Codex|Review · Gemini|Dev acts on it" data-alt="The Dev agent's chat in BB with three results from Fable, GPT and Gemini Neon"></x-player></div>
   </div>
 </section>
 
@@ -182,8 +183,8 @@
       <h2>Work that runs without you</h2>
       <p>Ask in words for a routine: every morning, every Friday, or when a thread fails. A run that finds nothing leaves no card. The Background panel shows what runs now and what runs next.</p>
     </div>
-    <div class="stage"><x-player data-n="routines" data-phone data-pn="phone-chat-1,phone-routines-0" data-caps="Health's chat|Its routines" data-alt="The Health agent in BB with its routines: a daily sleep check and a Friday prescription check"></x-player></div>
-    <div class="stage"><x-player data-n="background" data-f="0,1" data-caps="Family Hub's chat|Background work" data-alt="The Family Hub agent in BB with two hotel searches running in the background"></x-player></div>
+    <div class="stage"><x-player data-n="routines" data-phone data-pn="phone-routines-0" data-alt="The Health agent in BB with its routines: a daily sleep check and a Friday prescription check"></x-player></div>
+    <div class="stage"><x-player data-n="background" data-f="0,1" data-ts="3000,6000" data-caps="Family Hub's chat|Background work" data-alt="The Family Hub agent in BB with two hotel searches running in the background"></x-player></div>
   </div>
 </section>
 
@@ -192,9 +193,9 @@
     <div class="sec-h">
       <span class="eyebrow">Agent switcher</span>
       <h2>Any agent, two keystrokes</h2>
-      <p>Press <kbd><span class="modk">⌘</span></kbd> <kbd>K</kbd>, type a few letters and press Enter. Tab searches all your BB threads instead. It works on this page too.</p>
+      <p>Press <kbd><span class="modk">⌘</span></kbd> <kbd>K</kbd>, type a few letters and press Enter. Tab searches all your BB threads instead.<span class="desk-only"> It works on this page too.</span></p>
     </div>
-    <div class="stage"><x-player data-n="cmdk" data-f="0,2,3" data-caps="In the CTO's chat|⌘K, type “gr”|Enter: Groceries" data-alt="The Cmd+K agent switcher in BB: typing gr opens the Groceries agent"></x-player></div>
+    <div class="stage"><x-player data-n="cmdk" data-f="0,2,3" data-ts="2000,3500,4000" data-crop data-caps="In the CTO's chat|⌘K, type “gr”|Enter: Groceries" data-alt="The Cmd+K agent switcher in BB: typing gr opens the Groceries agent"></x-player></div>
   </div>
 </section>
 

@@ -31,6 +31,8 @@
       if (auto && live) timer = setTimeout(() => show((i + 1) % frames.length), dur(k));
     };
     if (RM) pl.classList.add("paused");
+    pl.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse" && auto) { clearTimeout(timer); pl.classList.add("paused"); } });
+    pl.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && auto) { pl.classList.remove("paused"); show(i); } });
     show(0);
     new IntersectionObserver(([e]) => {
       live = e.isIntersecting;
