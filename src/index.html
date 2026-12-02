@@ -133,11 +133,11 @@
       <caption>The model layout from the example. Change it with one message.</caption>
       <thead><tr><th scope="col">Agent</th><th scope="col">Job</th><th scope="col">Model</th></tr></thead>
       <tbody>
-        <tr><td>CEO</td><td>What each release is for</td><td>Claude Opus 5.5</td></tr>
-        <tr><td>CTO</td><td>Architecture, release decisions</td><td>Claude Fable 5.2</td></tr>
-        <tr><td>Dev</td><td>Code in background threads</td><td>Claude Opus 5.5</td></tr>
-        <tr><td>Designer</td><td>Screens, checked at phone width</td><td>Claude Opus 5.5</td></tr>
-        <tr><td>Security</td><td>Independent reviews before release</td><td>Gemini 4 Neon</td></tr>
+        <tr><td>CEO</td><td>what each release is for</td><td>Claude Opus 5.5</td></tr>
+        <tr><td>CTO</td><td>architecture, when it ships</td><td>Claude Fable 5.2</td></tr>
+        <tr><td>Dev</td><td>code in background work</td><td>Claude Opus 5.5</td></tr>
+        <tr><td>Designer</td><td>screens, checked at 390 px</td><td>Claude Opus 5.5</td></tr>
+        <tr><td>Security</td><td>reviews before release</td><td>Gemini 4 Neon</td></tr>
       </tbody>
     </table>
   </div>
@@ -154,7 +154,7 @@
   </div>
 </section>
 
-<section class="sec">
+<section class="sec" id="ask-each-other">
   <div class="wrap">
     <div class="sec-h">
       <span class="eyebrow">Agents ask each other</span>
@@ -165,7 +165,7 @@
   </div>
 </section>
 
-<section class="sec">
+<section class="sec" id="models">
   <div class="wrap">
     <div class="sec-h">
       <span class="eyebrow">Background workers</span>
@@ -176,7 +176,7 @@
   </div>
 </section>
 
-<section class="sec">
+<section class="sec" id="routines">
   <div class="wrap">
     <div class="sec-h">
       <span class="eyebrow">Routines and background</span>
@@ -188,14 +188,14 @@
   </div>
 </section>
 
-<section class="sec">
+<section class="sec" id="switcher">
   <div class="wrap">
     <div class="sec-h">
       <span class="eyebrow">Agent switcher</span>
       <h2>Any agent, two keystrokes</h2>
       <p>Press <kbd><span class="modk">⌘</span></kbd> <kbd>K</kbd>, type a few letters and press Enter. Tab searches all your BB threads instead.<span class="desk-only"> It works on this page too.</span></p>
     </div>
-    <div class="stage"><x-player data-n="cmdk" data-f="0,2,3" data-ts="2000,3500,4000" data-crop data-caps="In the CTO's chat|⌘K, type “gr”|Enter: Groceries" data-alt="The Cmd+K agent switcher in BB: typing gr opens the Groceries agent"></x-player></div>
+    <div class="stage"><x-player data-n="cmdk" data-f="0,2,3" data-ts="2000,3500,4000" data-caps="In the CTO's chat|⌘K, type “gr”|Enter: Groceries" data-alt="The Cmd+K agent switcher in BB: typing gr opens the Groceries agent"></x-player></div>
   </div>
 </section>
 
@@ -225,16 +225,16 @@
     <table class="cmp">
       <thead><tr><th scope="col">Feature</th><th scope="col">Agents</th><th scope="col">Grok Bot</th></tr></thead>
       <tbody>
-        <tr class="grp"><th colspan="3" scope="colgroup">Agents ahead</th></tr>
+        <tr class="grp"><th colspan="3" scope="colgroup">Agents ahead · 4</th></tr>
         <tr><th scope="row">Pick the model per agent</th><td class="w">Any BB provider</td><td>No model picker<sup><a href="#s1">1</a></sup></td></tr>
         <tr><th scope="row">Data on your computer</th><td class="w">Plain files</td><td>Cloud required<sup><a href="#s1">1</a></sup></td></tr>
         <tr><th scope="row">Open source</th><td class="w">MIT</td><td>Not documented</td></tr>
         <tr><th scope="row">Price of the agent app</th><td class="w">Free</td><td>$30–200/month<sup><a href="#s2">2</a></sup></td></tr>
-        <tr class="grp"><th colspan="3" scope="colgroup">Even</th></tr>
+        <tr class="grp"><th colspan="3" scope="colgroup">Even · 3</th></tr>
         <tr><th scope="row">Own chat and memory per agent</th><td>Yes</td><td>Yes<sup><a href="#s3">3</a></sup></td></tr>
         <tr><th scope="row">Agents ask each other</th><td>Yes</td><td>Yes<sup><a href="#s4">4</a></sup></td></tr>
         <tr><th scope="row">Scheduled routines</th><td>Yes</td><td>Yes<sup><a href="#s5">5</a></sup></td></tr>
-        <tr class="grp"><th colspan="3" scope="colgroup">Grok Bot ahead</th></tr>
+        <tr class="grp"><th colspan="3" scope="colgroup">Grok Bot ahead · 8</th></tr>
         <tr><th scope="row">Routines on events (email, Slack)</th><td>Coming soon</td><td class="w">Yes<sup><a href="#s5">5</a></sup></td></tr>
         <tr><th scope="row">Works with laptop closed</th><td>While BB runs</td><td class="w">Yes, cloud<sup><a href="#s1">1</a></sup></td></tr>
         <tr><th scope="row">Phone app</th><td>Phone layout</td><td class="w">iOS, Android<sup><a href="#s1">1</a></sup></td></tr>
@@ -307,9 +307,10 @@
   <ul>
     <li data-k="floquet onboarding team create start"><a href="#start">Floquet · ask for a team<small>Get started</small></a></li>
     <li data-k="health chat result chart"><a href="#features">Health · one chat per agent<small>Features</small></a></li>
-    <li data-k="cto dev security ask each other"><a href="#features">CTO · agents ask each other<small>Features</small></a></li>
-    <li data-k="dev models fable codex gemini workers"><a href="#features">Dev · the right model for each job<small>Features</small></a></li>
-    <li data-k="routines background schedule"><a href="#features">Routines and background<small>Features</small></a></li>
+    <li data-k="cto dev security ask each other"><a href="#ask-each-other">CTO · agents ask each other<small>Features</small></a></li>
+    <li data-k="dev models fable codex gemini workers"><a href="#models">Dev · the right model for each job<small>Features</small></a></li>
+    <li data-k="routines background schedule"><a href="#routines">Routines and background<small>Features</small></a></li>
+    <li data-k="switcher cmd k agent search"><a href="#switcher">Agent switcher, ⌘K<small>Features</small></a></li>
     <li data-k="install bb get"><a href="#install">Install BB and Agents<small>Install</small></a></li>
     <li data-k="grok compare"><a href="#compare">Agents vs Grok Bot<small>Compare</small></a></li>
     <li data-k="github source code"><a href="https://github.com/denya/bb-plugin-agents">GitHub<small>↗</small></a></li>
