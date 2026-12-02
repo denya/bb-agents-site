@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Release log: Agents for BB</title>
-<meta name="description" content="What changed in each version of Agents for BB, in plain words. Latest: 0.5.0, 2 December 2026.">
+<meta name="description" content="What each big release of Agents for BB lets you do, in plain words. Latest: 0.5.4, 2 December 2026.">
 <link rel="canonical" href="https://bb-agents.denyamsk.com/releases">
 <meta name="theme-color" content="#181818">
 <meta name="color-scheme" content="dark">
@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="Agents for BB">
 <meta property="og:url" content="https://bb-agents.denyamsk.com/releases">
 <meta property="og:title" content="Release log: Agents for BB">
-<meta property="og:description" content="What changed in each version of Agents for BB, in plain words.">
+<meta property="og:description" content="What each big release of Agents for BB lets you do, in plain words.">
 <meta property="og:image" content="https://bb-agents.denyamsk.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -43,127 +43,60 @@
 <section class="rel-top">
   <div class="narrow">
     <span class="eyebrow">Release log</span>
-    <h1>What changed in Agents</h1>
-    <p>Each version in plain words, newest first. The full technical list is in the <a href="https://github.com/denya/bb-plugin-agents/blob/main/CHANGELOG.md">changelog on GitHub</a>.</p>
-    <ol class="rel">
-      <li id="v0.5.0">
-        <div class="v">0.5.0<small>2 Dec 2026</small></div>
-        <div>
-          <h2>Every task knows who it is for</h2>
-          <ul>
-            <li>Each task an agent hands to a background worker now says who it is for: you, another agent, a routine or the agent itself.</li>
-            <li>When you say why you need something, the reason travels with the task and with every follow-up.</li>
-            <li>A worker can ask another of your agents for help in its own words, so work moves between agents without stopping.</li>
-            <li>More safety checks on requests that agents send each other.</li>
-          </ul>
-        </div>
+    <h1>What you can do now</h1>
+    <p>What each big release lets you do, newest first. Small fixes, technical changes and safety work are in the <a href="https://github.com/denya/bb-plugin-agents/blob/main/CHANGELOG.md">changelog on GitHub</a>.</p>
+    <ol class="ms">
+      <li id="v0.5">
+        <span class="v">0.5 · versions 0.5.0 to 0.5.4 · 2 Dec 2026</span>
+        <h2>Your yes travels with the work</h2>
+        <p class="lead">Agents now pass your own words along. The agent that does the job knows it is for you, why you need it, and that you already said yes.</p>
+        <figure class="ill">
+          <div class="flow">
+            <div class="node"><b>You</b><span>write to the CTO</span><q>Ship offline mode in January. Ask the Code Architect for the estimate.</q></div>
+            <div class="arr" aria-hidden="true">→</div>
+            <div class="node"><b>CTO</b><span>asks the Code Architect and sends your words with the request</span><small>For: you · Why: the January release</small></div>
+            <div class="arr" aria-hidden="true">→</div>
+            <div class="node"><b>Code Architect</b><span>sees your words, starts the estimate at once and answers the CTO</span><small>No second yes from you</small></div>
+          </div>
+          <figcaption>A made-up example with the demo team. Messages to people, payments and public posts still wait for you.</figcaption>
+        </figure>
+        <ul class="sc">
+          <li><h3>Ask once, and the right agent does it</h3><p>You ask the CTO for something and it needs another agent. Your own message goes with the request, so the other agent starts the work without asking you for a yes again.</p></li>
+          <li><h3>Every task says who it is for and why</h3><p>Each piece of background work knows who asked for it: you, another agent, a routine or the agent itself. If you said why you need it, the reason stays with the work and with every follow-up.</p></li>
+          <li><h3>Reply to a routine's report, and the agent acts</h3><p>A morning routine reports that a cheaper car was listed. You answer in the same chat: <q>Lower ours to €11,500.</q> Your reply counts as your own message, so the agent starts that work at once.</p></li>
+        </ul>
       </li>
-      <li id="v0.4.8">
-        <div class="v">0.4.8<small>2 Dec 2026</small></div>
-        <div>
-          <h2>Agent setup only on your word</h2>
-          <ul>
-            <li>An agent sets up another agent (its section, emoji, tags and notes) only when you have just asked it to.</li>
-            <li>Only you choose which agents may act for another agent. This replaces the 0.4.7 behaviour, where an agent could choose them.</li>
-            <li>A note written by an agent is marked as the agent's, so you always see who wrote what.</li>
-            <li>Routines now block more ways of sending email without your permission.</li>
-            <li>More safety checks on routines that read your data.</li>
-          </ul>
-        </div>
+      <li id="v0.4">
+        <span class="v">0.4 · versions 0.4.0 to 0.4.8 · 2 Dec 2026</span>
+        <h2>Routines do the work, agents build agents</h2>
+        <p class="lead">Before 0.4 a routine could only read and draft. Now routines act on their own, an agent sets up new agents for you, and you see all the work in one place.</p>
+        <ul class="sc">
+          <li><h3>A routine does the job, not just a draft</h3><p>You tell Car Sale: <q>Check every morning whether similar cars are listed cheaper.</q> Each morning the routine opens the sites, signs in with your saved login when it needs to, and tells you only what changed since the last run. A quiet morning leaves no card. Say <q>run it again</q> and it runs now.</p></li>
+        </ul>
+        <figure class="ill ph"><img src="/f/phone-routines-0.webp" width="780" height="1688" alt="The Car Sale agent in BB on a phone, with its two routines: similar listings every morning and Saturday's viewings every Friday" loading="lazy" decoding="async"><figcaption>Car Sale's routines in the demo.</figcaption></figure>
+        <ul class="sc">
+          <li><h3>Ask for a new agent in your own words</h3><p>You tell an agent: <q>I need an agent for the car sale.</q> It creates the agent, puts it in a section with an emoji, gives it the folders it may use and finishes the setup. It does this only when you ask in your own message.</p></li>
+          <li><h3>Agents ask each other and bring back the whole answer</h3><p>You ask Money: <q>Can we afford Lisbon in February?</q> Money asks Family what the trip costs and answers you once. Background work can ask too: when the Product Manager's review finds a problem, it asks the Code Architect for the fix. Answers arrive whole, up to 30,000 characters.</p></li>
+        </ul>
+        <figure class="ill"><img src="/f/desk-team-1.webp" width="2240" height="1330" alt="The Money agent's chat in BB: Money asks Family what the Lisbon trip costs, and the exchange folds into one line" loading="lazy" decoding="async"><figcaption>Money asks Family before it answers you.</figcaption></figure>
+        <ul class="sc">
+          <li><h3>A second model checks important work</h3><p>Work about money, a client or something to publish can be read by a second model before you see it. The card says what it found.</p></li>
+          <li><h3>Steps only you can do come as one card</h3><p>When the work needs you to pay, sign or call someone, the agent does the rest and leaves one card with Done and Snooze.</p></li>
+          <li><h3>All the work in one place</h3><p>One summary shows what waits on you, what was done in the last day and what runs next. Background work shows what each job is doing right now. Threads by agent groups each agent's threads. One switch pauses the routines and work of one agent or of all of them.</p></li>
+          <li><h3>Chats open where you stopped</h3><p>Open an agent with new messages and the chat starts at the first unread one. It stays still while you read, even when new messages arrive.</p></li>
+        </ul>
       </li>
-      <li id="v0.4.7">
-        <div class="v">0.4.7<small>2 Dec 2026</small></div>
-        <div>
-          <h2>Agents set up the agents you ask for</h2>
-          <ul>
-            <li>When you tell an agent to create another agent, it also gives the new agent the folders and projects it may use.</li>
-            <li>An agent finishes setting up the agent it created for you: section, emoji, tags, notes and the agents that may act for it. You no longer need a terminal for it.</li>
-            <li>An agent can sign in to a site with your saved login when another agent asks it to, so shared work no longer stops at a login page.</li>
-            <li>Stricter safety checks on routines that read your data.</li>
-          </ul>
-        </div>
-      </li>
-      <li id="v0.4.6">
-        <div class="v">0.4.6<small>2 Dec 2026</small></div>
-        <div>
-          <h2>Run a routine again when you ask</h2>
-          <ul>
-            <li>Ask an agent to run one of its routines again, and it runs it now instead of waiting for the next time.</li>
-            <li>More safety checks on what routines may do by themselves.</li>
-          </ul>
-        </div>
-      </li>
-      <li id="v0.4.5">
-        <div class="v">0.4.5<small>2 Dec 2026</small></div>
-        <div>
-          <h2>Full answers between agents</h2>
-          <ul>
-            <li>When one agent asks another, the answer arrives whole, up to 30,000 characters. Before, long answers were cut at 1,500.</li>
-            <li>When you tell an agent to ask another agent, the request always goes through, even after a busy few minutes between them.</li>
-            <li>Safety fixes for routines that read your data.</li>
-          </ul>
-        </div>
-      </li>
-      <li id="v0.4.4">
-        <div class="v">0.4.4<small>2 Dec 2026</small></div>
-        <div>
-          <h2>Routines that do the work</h2>
-          <ul>
-            <li>A routine now works like the agent does when you ask it directly: it opens sites, signs in, clicks, fills in forms and runs scripts.</li>
-            <li>Tell an agent to create a new agent, and it does, with a section and an emoji of your choice.</li>
-          </ul>
-        </div>
-      </li>
-      <li id="v0.4.3">
-        <div class="v">0.4.3<small>2 Dec 2026</small></div>
-        <div>
-          <h2>Routines report only what is new</h2>
-          <ul>
-            <li>Each routine run remembers what it already told you and reports only what changed. A run with nothing new stays quiet.</li>
-            <li>Open an agent with new messages and the chat starts at the first unread one.</li>
-            <li>Reading back through a chat no longer jumps when new messages arrive, and a message you open stays where you clicked it.</li>
-            <li>A request between agents counts as done only when all the work for it has finished.</li>
-          </ul>
-        </div>
-      </li>
-      <li id="v0.4.2">
-        <div class="v">0.4.2<small>2 Dec 2026</small></div>
-        <div>
-          <h2>Background work asks other agents itself</h2>
-          <ul>
-            <li>Background work can ask another agent directly, for example for a re-check by Security. The answer comes back into the same work.</li>
-            <li>Work threads read like a person's report: plain text, no technical status lines.</li>
-            <li>A full security review of 0.4.1, with every finding fixed.</li>
-            <li>The “N new” line stays in place while a chat loads, on desktop and on phone.</li>
-          </ul>
-        </div>
-      </li>
-      <li id="v0.4.1">
-        <div class="v">0.4.1<small>2 Dec 2026</small></div>
-        <div>
-          <h2>Second checks, steps only you can do, Threads by agent</h2>
-          <ul>
-            <li>A second model can check work about money, a client or something to publish before you see the result. The card says what it found.</li>
-            <li>When work needs a step only you can do, such as paying or signing, the agent does the rest and leaves one card with Done and Snooze.</li>
-            <li>Threads by agent: one chip per agent shows its work and threads, grouped by project.</li>
-            <li>Background work shows what each running job is doing right now.</li>
-            <li>One summary across all agents: what waits on you, what was done in the last day and what runs next.</li>
-            <li>Drag agents to reorder them, and pause the routines and work of one agent or all of them with one switch.</li>
-            <li>On a phone, bigger header buttons, and short results arrive as text in the chat instead of a link.</li>
-          </ul>
-        </div>
-      </li>
-      <li id="v0.4.0">
-        <div class="v">0.4.0<small>2 Dec 2026</small></div>
-        <div>
-          <h2>Clearer teamwork between agents</h2>
-          <ul>
-            <li>Every request between agents goes the same way: sent, accepted, answered. A request that needs no reply closes with one grey line.</li>
-            <li>Each agent can own a few subjects, so questions reach the right agent.</li>
-            <li>An agent sees the work it handed to others in the last 6 hours and how far each piece has got.</li>
-            <li>Faster chat views and a long list of small fixes.</li>
-          </ul>
-        </div>
+      <li id="v0.2">
+        <span class="v">0.2 and 0.3 · first public release</span>
+        <h2>Ask one agent for a whole team</h2>
+        <p class="lead">The first public version. One agent builds your team, and every agent has its own chat, memory and model.</p>
+        <figure class="ill tall"><img src="/f/desk-onboard-1-c.webp" width="1178" height="1748" alt="Floquet's chat in BB: you ask for a product team and Floquet proposes five agents, each with its job and model" loading="lazy" decoding="async"><figcaption>Floquet proposes a team, with a model for each agent.</figcaption></figure>
+        <ul class="sc">
+          <li><h3>Ask Floquet for a team</h3><p>Floquet is your first agent. Tell it what team you need and which models you trust for what. It proposes each agent with its job and model, and creates them when you say yes.</p></li>
+          <li><h3>Write one line, get a result card</h3><p>You write in an agent's chat. It hands the work to a background thread on the model your rules pick, and the result comes back to the same chat.</p></li>
+          <li><h3>Routines on a schedule</h3><p>Ask an agent for work every morning, once next Friday, or whenever a thread fails.</p></li>
+          <li><h3>Agents remember</h3><p>Each agent keeps its own notes, up to 15,000 characters by default. Memory shared between agents stays off unless you turn it on.</p></li>
+        </ul>
       </li>
     </ol>
   </div>

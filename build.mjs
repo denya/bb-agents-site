@@ -7,7 +7,8 @@ let html = await readFile(`${src}${page}.html`, "utf8");
 html = html.replace(/<x-player ([^>]*)><\/x-player>/g, (_, attrs) => {
   const a = Object.fromEntries([...attrs.matchAll(/data-([a-z]+)(?:="([^"]*)")?/g)].map((m) => [m[1], m[2] ?? true]));
   const caps = (a.caps || "").split("|");
-  const cw = a.n === "onboard" ? 1046 : 1792;
+  // Desk frames are 2240x1330 (2x of the 1120 px stage); the onboarding crop is 1178x1748.
+  const cw = a.n === "onboard" ? 1178 : 1792, ch = a.n === "onboard" ? 1748 : 1520;
   const fs = a.phone ? a.pn.split(",") : a.f.split(","), pfs = (a.pf || a.f || "").split(",");
   const pics = fs.map((f, i) => {
     const eager = a.eager && i === 0;
@@ -15,11 +16,11 @@ html = html.replace(/<x-player ([^>]*)><\/x-player>/g, (_, attrs) => {
     const t = fs.length > 1 ? ` data-t="${ts[i] || (i === 0 ? 2000 : 4000)}"` : "";
     const img = a.phone
       ? `<img src="/f/${f}.webp" width="780" height="1688"`
-      : `<source media="(max-width:900px)" srcset="/f/phone-${a.n}-${pfs[i]}.webp" width="780" height="1688"><img src="/f/desk-${a.n}-${f}${a.crop ? "-c" : ""}.webp" width="${a.crop ? cw : 1600}" height="${a.crop ? 1520 : 950}"`;
+      : `<source media="(max-width:900px)" srcset="/f/phone-${a.n}-${pfs[i]}.webp" width="780" height="1688"><img src="/f/desk-${a.n}-${f}${a.crop ? "-c" : ""}.webp" width="${a.crop ? cw : 2240}" height="${a.crop ? ch : 1330}"`;
     return `<picture${i === 0 ? ' class="on"' : ""}${t} data-cap="${caps[i] || ""}">${img} alt="${i === 0 ? a.alt : ""}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
   }).join("");
   const steps = fs.length > 1 ? '<div class="steps" role="group" aria-label="Steps"></div>' : "";
-  return `<div class="player"${fs.length > 1 ? " data-player" : ""}><div class="win${a.phone ? " ph" : ""}${a.crop ? " crop" : ""}${a.n === "onboard" ? " tall" : ""}"${a.crop ? ` style="--ar:${cw}/1520"` : ""}><div class="scr">${pics}</div></div>${steps}</div>`;
+  return `<div class="player"${fs.length > 1 ? " data-player" : ""}><div class="win${a.phone ? " ph" : ""}${a.crop ? " crop" : ""}${a.n === "onboard" ? " tall" : ""}"${a.crop ? ` style="--ar:${cw}/${ch}"` : ""}><div class="scr">${pics}</div></div>${steps}</div>`;
 });
 html = html.replace("/*CSS*/", css).replace(/<!--[\s\S]*?-->\n?/g, "");
 await writeFile(`${dist}${page}.html`, html);

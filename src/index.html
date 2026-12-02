@@ -17,7 +17,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://bb-agents.denyamsk.com/">
 <meta property="og:title" content="Agents for BB: ask for a team, then only decide">
-<meta property="og:description" content="Ask one agent for a team: a CTO on Fable, a developer on Opus, security reviews on Gemini. They start the work, run routines and settle questions between themselves. You only decide. Free and open source.">
+<meta property="og:description" content="Ask one agent for a team: a CTO on Fable, a product manager on Opus, code reviews on Gemini. They start the work, run routines and settle questions between themselves. You only decide. Free and open source.">
 <meta property="og:image" content="https://bb-agents.denyamsk.com/og.png">
 <meta property="og:image:secure_url" content="https://bb-agents.denyamsk.com/og.png">
 <meta property="og:image:type" content="image/png">
@@ -46,7 +46,7 @@
       "applicationSubCategory": "AI assistant",
       "operatingSystem": "macOS, Windows, Linux",
       "softwareRequirements": "BB 0.50.1 or later (https://getbb.app)",
-      "softwareVersion": "0.5.0",
+      "softwareVersion": "0.5.4",
       "releaseNotes": "https://bb-agents.denyamsk.com/releases",
       "license": "https://opensource.org/license/mit",
       "isAccessibleForFree": true,
@@ -103,7 +103,7 @@
 <main id="main">
 <section class="hero center">
   <div class="wrap">
-    <a class="pill" href="/releases"><b>New</b> 0.5.0: every task knows who it is for →</a>
+    <a class="pill" href="/releases"><b>New</b> 0.5: your yes travels with the work →</a>
     <h1>Your AI agents work.<br>You only decide.</h1>
     <p class="lede">Ask one agent to set up a team, on any topic. Each agent runs on the model that suits its job. They split the work, check each other and come back with one answer.</p>
     <div class="btns">
@@ -112,7 +112,7 @@
     </div>
     <p class="cmdline">Free · MIT licence · runs inside BB on your computer</p>
     <div class="stage">
-      <x-player data-n="board" data-f="0" data-alt="The Agents board in BB: a personal team (Money, Family, Home, Car Sale, Groceries) and a product team, with what each agent is working on" data-eager></x-player>
+      <x-player data-n="board" data-f="0" data-alt="The Agents board in BB: a personal team (Floquet, Money, Family, Home, Car Sale, Groceries) and a product team, with what each agent is working on" data-eager></x-player>
     </div>
     <p class="providers"><span>Every agent and worker can run on</span> <b>Claude Code</b> <b>Codex</b> <b>Gemini</b> <b>Grok</b> <b>Cursor</b> <span>or any BB provider</span></p>
   </div>
@@ -126,8 +126,8 @@
       <p>You do not build agents by hand. Your first agent, Floquet, builds them for you: tell it what team you need and which models you trust for what.</p>
     </div>
     <ol class="onb">
-      <li><h3>Ask</h3><p><q>Make me a product team for Tidepool: a CEO, a CTO, a developer, a designer and a security specialist.</q></p></li>
-      <li><h3>Check the plan</h3><p>Floquet proposes each agent, its job and its model, from your model rules. Or say it: <q>CTO on Fable, security on Gemini Neon.</q></p></li>
+      <li><h3>Ask</h3><p><q>Make me a product team for Tidepool: a CTO, a CPO, a product manager, a code architect and a UX designer.</q></p></li>
+      <li><h3>Check the plan</h3><p>Floquet proposes each agent, its job and its model, from your model rules. Or say it: <q>CTO on Fable, code reviews on Gemini Neon.</q></p></li>
       <li><h3>Say yes</h3><p>The agents appear in a new section of the sidebar, each with its own chat and memory.</p></li>
       <li><h3>Give the first job</h3><p>Write to the CTO. It asks the rest of the team itself and comes back with one answer.</p></li>
     </ol>
@@ -138,11 +138,11 @@
       <caption>The model layout from the example. Change it with one message.</caption>
       <thead><tr><th scope="col">Agent</th><th scope="col">Job</th><th scope="col">Model</th></tr></thead>
       <tbody>
-        <tr><td>CEO</td><td>what each release is for</td><td>Claude Opus 5.5</td></tr>
         <tr><td>CTO</td><td>architecture, when it ships</td><td>Claude Fable 5.2</td></tr>
-        <tr><td>Dev</td><td>code in background work</td><td>Claude Opus 5.5</td></tr>
-        <tr><td>Designer</td><td>screens, checked at 390 px</td><td>Claude Opus 5.5</td></tr>
-        <tr><td>Security</td><td>reviews before release</td><td>Gemini 4 Neon</td></tr>
+        <tr><td>CPO</td><td>what goes into each release</td><td>Claude Opus 5.5</td></tr>
+        <tr><td>Product Manager</td><td>release notes, store page</td><td>Claude Opus 5.5</td></tr>
+        <tr><td>Code Architect</td><td>estimates, code reviews</td><td>Gemini 4 Neon</td></tr>
+        <tr><td>UX Designer</td><td>screens, checked at 390 px</td><td>Claude Opus 5.5</td></tr>
       </tbody>
     </table>
   </div>
@@ -177,7 +177,7 @@
       <h2>The right model for each job</h2>
       <p>Each piece of work runs as its own BB thread on the model your rules pick. Here the Product Manager asks for release notes on Fable, a store banner on Codex and a second opinion on Gemini Neon. The review finds a problem, so it asks the Code Architect for the fix by itself.</p>
     </div>
-    <div class="stage"><x-player data-n="models" data-f="0,1,2,3,4,6" data-ts="2000,4000,5000,5000,6000,5000" data-caps="You ask the PM|Three workers start|Notes · Fable|Banner · Codex|Review · Gemini|It asks for the fix" data-alt="The Product Manager agent's chat in BB with three results from Fable, GPT and Gemini Neon, then a request to the Code Architect"></x-player></div>
+    <div class="stage"><x-player data-n="models" data-f="1,2,3,4,6" data-ts="3500,5000,5000,6000,5000" data-caps="You ask the PM|Notes · Fable|Banner · Codex|Review · Gemini|It asks for the fix" data-alt="The Product Manager agent's chat in BB with three results from Fable, GPT and Gemini Neon, then a request to the Code Architect"></x-player></div>
   </div>
 </section>
 
@@ -196,11 +196,12 @@
 <section class="sec" id="new">
   <div class="wrap">
     <div class="sec-h">
-      <span class="eyebrow">New in 0.4</span>
+      <span class="eyebrow">New in 0.4 and 0.5</span>
       <h2>More work done without you</h2>
-      <p>Nine releases in one day, all about agents that finish the job on their own. <a href="/releases">Read the release log</a>.</p>
+      <p>Two releases about agents that finish the job on their own. <a href="/releases">See what you can do now</a>.</p>
     </div>
     <ul class="feats">
+      <li class="hot"><h3>New in 0.5: your yes travels with the work</h3><p>Tell an agent what you need and why. When it hands the job to another agent, your own words go along, so that agent starts at once instead of asking you again.</p></li>
       <li><h3>Routines that act</h3><p>A routine opens sites, signs in with your saved login, clicks, fills in forms and runs scripts, the same as when you ask. Say “run it again” and it does.</p></li>
       <li><h3>Only what is new</h3><p>Each routine run remembers what it already told you and reports only what changed since the last run.</p></li>
       <li><h3>Agents create agents</h3><p>Tell an agent you need a new one. It creates it, gives it a section, an emoji and the folders it may use, and sets it up for you.</p></li>
@@ -337,8 +338,8 @@
     <li data-k="money family ask each other"><a href="#ask-each-other">Money · agents ask each other<small>Features</small></a></li>
     <li data-k="product manager pm models fable codex gemini workers"><a href="#models">Product Manager · the right model for each job<small>Features</small></a></li>
     <li data-k="routines background schedule"><a href="#routines">Routines and background<small>Features</small></a></li>
-    <li data-k="new 0.4 features"><a href="#new">New in 0.4<small>Features</small></a></li>
-    <li data-k="releases changelog version 0.5.0 0.4.8"><a href="/releases">Release log<small>Releases</small></a></li>
+    <li data-k="new 0.4 0.5 features"><a href="#new">New in 0.4 and 0.5<small>Features</small></a></li>
+    <li data-k="releases changelog version 0.5 0.4"><a href="/releases">Release log<small>Releases</small></a></li>
     <li data-k="switcher cmd k agent search"><a href="#switcher">Agent switcher, ⌘K<small>Features</small></a></li>
     <li data-k="install bb get"><a href="#install">Install BB and Agents<small>Install</small></a></li>
     <li data-k="grok compare"><a href="#compare">Agents vs Grok Bot<small>Compare</small></a></li>

@@ -140,6 +140,8 @@ kbd{font:500 12px var(--font-mono);border:1px solid var(--border);border-bottom-
 .feats p{margin:0;color:var(--dim);font-size:14px}
 .feats li.soon{border-style:dashed;background:transparent}
 .feats li.soon h3{color:var(--dim)}
+.feats li.hot{grid-column:1/-1;border-color:var(--border);background:var(--recessed)}
+.feats li.hot p{color:var(--ink);font-size:15px}
 @media (max-width:900px){.feats{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.feats{grid-template-columns:1fr}}
 .sec-h p a{color:var(--heading)}
@@ -154,3 +156,27 @@ kbd{font:500 12px var(--font-mono);border:1px solid var(--border);border-bottom-
 .rel ul{margin:0;padding-left:18px;color:var(--dim)}
 .rel ul li{margin:0 0 6px}
 @media (max-width:600px){.rel>li{grid-template-columns:1fr;gap:6px}}
+.ms{list-style:none;margin:40px 0 0;padding:0}
+.ms>li{padding:44px 0 8px;border-top:1px solid var(--border-soft)}
+.ms .v{font:500 12.5px var(--font-mono);color:var(--subtle);text-transform:uppercase;letter-spacing:.07em}
+.ms h2{font-size:clamp(24px,3.4vw,32px);margin:10px 0 10px}
+.ms .lead{color:var(--dim);font-size:17px;margin:0 0 22px}
+.sc{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.sc li{border:1px solid var(--border-soft);background:var(--surface);border-radius:10px;padding:16px 18px}
+.sc h3{margin-bottom:6px}
+.sc p{margin:0;color:var(--dim);font-size:15px}
+.sc q{color:var(--heading)}
+.ill{margin:26px 0 20px}
+.ill img{width:100%;border:1px solid var(--border);border-radius:10px}
+.ill.ph img{width:min(300px,80%);margin-inline:auto;border-radius:18px}
+.ill figcaption{color:var(--subtle);font-size:13px;margin-top:10px;text-align:center}
+.ill svg{display:block;width:100%;height:auto}
+.ill.tall img{width:min(440px,100%);margin-inline:auto}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch}
+.flow .node{border:1px solid var(--border);background:var(--recessed);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.flow .node b{color:var(--heading);font-size:16px}
+.flow .node span{color:var(--dim)}
+.flow .node q{color:var(--heading)}
+.flow .node small{margin-top:auto;font:12px var(--font-mono);color:var(--subtle)}
+.flow .arr{align-self:center;color:var(--subtle);font-size:20px}
+@media (max-width:700px){.flow{grid-template-columns:1fr}.flow .arr{justify-self:center;transform:rotate(90deg)}}
