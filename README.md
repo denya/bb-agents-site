@@ -1,0 +1,44 @@
+# bb-agents-site
+
+Source of [bb-agents.denyamsk.com](https://bb-agents.denyamsk.com), the landing
+page for [Agents](https://github.com/denya/bb-plugin-agents), a free plugin for
+BB. The plugin itself lives in its own repository; this one holds only the site.
+
+It is a static page: plain HTML, CSS and a little JavaScript, no framework.
+Cloudflare Workers serves the built files as static assets.
+
+The screenshots show a demo workspace with made-up agents and data.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `src/index.html` | The page. `build.mjs` inlines `styles.css` into it. |
+| `src/styles.css`, `src/app.js` | Styles and the small script (copy buttons, search). |
+| `src/img/`, `src/fonts/` | Screenshots (WebP) and the self-hosted font. |
+| `src/static/` | Files copied to the site root: `_headers`, `404.html`, `robots.txt`, `sitemap.xml`, icons, `og.png`. |
+| `og.html` | Source of the social preview image `og.png`. |
+| `build.mjs` | Builds `dist/`. |
+| `wrangler.jsonc` | Cloudflare Worker config: assets from `dist/`, custom domain `bb-agents.denyamsk.com`. |
+
+## Work on it
+
+```sh
+bun install
+bun run build     # writes dist/
+bun run preview   # local server through wrangler
+bun run lint      # Biome
+```
+
+## Deploy
+
+You need a Cloudflare account with the `denyamsk.com` zone and `wrangler login`.
+
+```sh
+bun run deploy    # build, then wrangler deploy
+```
+
+This deploys the Worker `bb-agents-landing` and attaches the custom domain from
+`wrangler.jsonc`. To deploy under another domain, change `routes` there and the
+absolute URLs in `src/index.html`, `src/static/robots.txt` and
+`src/static/sitemap.xml`.
