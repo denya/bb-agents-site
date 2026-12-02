@@ -120,7 +120,7 @@
       <p>You do not build agents by hand. Your first agent, Floquet, builds them for you: tell it what team you need and which models you trust for what.</p>
     </div>
     <ol class="onb">
-      <li><h3>Ask</h3><p><q>Make me a product team: a CEO, a CTO, a developer, a designer and a security specialist.</q></p></li>
+      <li><h3>Ask</h3><p><q>Make me a product team: a CEO, a CTO on Fable, a developer on Opus, a designer, and security on Gemini Neon.</q></p></li>
       <li><h3>Check the plan</h3><p>Floquet proposes each agent, its job and its model, following your model rules.</p></li>
       <li><h3>Say yes</h3><p>The agents appear in a new section of the sidebar, each with its own chat and memory.</p></li>
       <li><h3>Give the first job</h3><p>Write to the CTO. It asks Dev and Security itself and comes back with one answer.</p></li>
@@ -182,7 +182,7 @@
       <h2>Work that runs without you</h2>
       <p>Ask in words for a routine: every morning, every Friday, or when a thread fails. A run that finds nothing leaves no card. The Background panel shows what runs now and what runs next.</p>
     </div>
-    <div class="stage"><x-player data-n="routines" data-f="0,1" data-pf="0,0" data-caps="Health's chat|Its routines" data-alt="The Health agent in BB with its routines: a daily sleep check and a Friday prescription check"></x-player></div>
+    <div class="stage"><x-player data-n="routines" data-phone data-pn="phone-chat-1,phone-routines-0" data-caps="Health's chat|Its routines" data-alt="The Health agent in BB with its routines: a daily sleep check and a Friday prescription check"></x-player></div>
     <div class="stage"><x-player data-n="background" data-f="0,1" data-caps="Family Hub's chat|Background work" data-alt="The Family Hub agent in BB with two hotel searches running in the background"></x-player></div>
   </div>
 </section>
@@ -194,7 +194,7 @@
       <h2>Any agent, two keystrokes</h2>
       <p>Press <kbd><span class="modk">⌘</span></kbd> <kbd>K</kbd>, type a few letters and press Enter. Tab searches all your BB threads instead. It works on this page too.</p>
     </div>
-    <div class="stage"><x-player data-n="cmdk" data-f="0,1,2,3" data-caps="In the CTO's chat|⌘K|Type “gr”|Enter: Groceries" data-alt="The Cmd+K agent switcher in BB: typing gr opens the Groceries agent"></x-player></div>
+    <div class="stage"><x-player data-n="cmdk" data-f="0,2,3" data-caps="In the CTO's chat|⌘K, type “gr”|Enter: Groceries" data-alt="The Cmd+K agent switcher in BB: typing gr opens the Groceries agent"></x-player></div>
   </div>
 </section>
 
@@ -209,7 +209,7 @@
       <li><h3>Get BB</h3><p>Download it from <a href="https://getbb.app">getbb.app</a>, or run it from a terminal:</p><div class="code"><code id="c1">npx bb-app@latest</code><button type="button" data-copy="#c1">Copy</button></div></li>
       <li><h3>Connect a model</h3><p>Open BB and sign in to a provider you already pay for, such as Claude Code or Codex. Agents uses the same subscriptions.</p></li>
       <li><h3>Install Agents</h3><p>Open <a href="https://getbb.app/marketplace/agents">Agents in the BB Marketplace</a> and press Install. Or paste this into a terminal:</p><div class="code"><code id="c2">bb plugin install git:https://github.com/denya/bb-plugin-agents.git@main --yes</code><button type="button" data-copy="#c2">Copy</button></div></li>
-      <li><h3>Open it</h3><p>Click <b>Agents</b> in BB's left rail. Floquet, your first agent, is waiting. Ask it for a team.</p></li>
+      <li><h3>Open it</h3><p>Click the <b>Agents</b> icon (the robot) in BB's left rail. Floquet, your first agent, is waiting. Ask it for a team.</p><img class="rail" src="/f/rail.webp" width="420" height="360" alt="BB's left rail with the Agents icon selected and the agent list next to it" loading="lazy" decoding="async"></li>
     </ol>
   </div>
 </section>

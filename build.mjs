@@ -5,13 +5,18 @@ const css = (await readFile(src + "styles.css", "utf8")).replace(/\/\*[\s\S]*?\*
 let html = await readFile(src + "index.html", "utf8");
 html = html.replace(/<x-player ([^>]*)><\/x-player>/g, (_, attrs) => {
   const a = Object.fromEntries([...attrs.matchAll(/data-([a-z]+)(?:="([^"]*)")?/g)].map((m) => [m[1], m[2] ?? true]));
-  const fs = a.f.split(","), pfs = (a.pf || a.f).split(","), caps = (a.caps || "").split("|");
+  const caps = (a.caps || "").split("|");
+  const fs = a.phone ? a.pn.split(",") : a.f.split(","), pfs = (a.pf || a.f || "").split(",");
   const pics = fs.map((f, i) => {
     const eager = a.eager && i === 0;
-    return `<picture${i === 0 ? ' class="on"' : ""} data-cap="${caps[i] || ""}"><source media="(max-width:700px)" srcset="/f/phone-${a.n}-${pfs[i]}.webp" width="780" height="1688"><img src="/f/desk-${a.n}-${f}.webp" width="1600" height="950" alt="${i === 0 ? a.alt : ""}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
+    const t = i === 0 && fs.length > 1 ? ' data-t="1600"' : "";
+    const img = a.phone
+      ? `<img src="/f/${f}.webp" width="780" height="1688"`
+      : `<source media="(max-width:700px)" srcset="/f/phone-${a.n}-${pfs[i]}.webp" width="780" height="1688"><img src="/f/desk-${a.n}-${f}.webp" width="1600" height="950"`;
+    return `<picture${i === 0 ? ' class="on"' : ""}${t} data-cap="${caps[i] || ""}">${img} alt="${i === 0 ? a.alt : ""}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
   }).join("");
   const steps = fs.length > 1 ? '<div class="steps" role="group" aria-label="Steps"></div>' : "";
-  return `<div class="player"${fs.length > 1 ? " data-player" : ""}><div class="win"><div class="scr">${pics}</div></div>${steps}</div>`;
+  return `<div class="player"${fs.length > 1 ? " data-player" : ""}><div class="win${a.phone ? " ph" : ""}"><div class="scr">${pics}</div></div>${steps}</div>`;
 });
 html = html.replace("/*CSS*/", css).replace(/<!--[\s\S]*?-->\n?/g, "");
 await writeFile(dist + "index.html", html);
