@@ -3,10 +3,20 @@ const src = new URL("./src/", import.meta.url).pathname, dist = new URL("./dist/
 await rm(dist, { recursive: true, force: true }); await mkdir(dist, { recursive: true });
 const css = (await readFile(src + "styles.css", "utf8")).replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s*\n\s*/g, "").replace(/\s*([{};:,>])\s*/g, "$1").replace(/;}/g, "}");
 let html = await readFile(src + "index.html", "utf8");
+html = html.replace(/<x-player ([^>]*)><\/x-player>/g, (_, attrs) => {
+  const a = Object.fromEntries([...attrs.matchAll(/data-([a-z]+)(?:="([^"]*)")?/g)].map((m) => [m[1], m[2] ?? true]));
+  const fs = a.f.split(","), pfs = (a.pf || a.f).split(","), caps = (a.caps || "").split("|");
+  const pics = fs.map((f, i) => {
+    const eager = a.eager && i === 0;
+    return `<picture${i === 0 ? ' class="on"' : ""} data-cap="${caps[i] || ""}"><source media="(max-width:700px)" srcset="/f/phone-${a.n}-${pfs[i]}.webp" width="780" height="1688"><img src="/f/desk-${a.n}-${f}.webp" width="1600" height="950" alt="${i === 0 ? a.alt : ""}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
+  }).join("");
+  const steps = fs.length > 1 ? '<div class="steps" role="group" aria-label="Steps"></div>' : "";
+  return `<div class="player"${fs.length > 1 ? " data-player" : ""}><div class="win"><div class="scr">${pics}</div></div>${steps}</div>`;
+});
 html = html.replace("/*CSS*/", css).replace(/<!--[\s\S]*?-->\n?/g, "");
 await writeFile(dist + "index.html", html);
 await cp(src + "app.js", dist + "app.js");
-await cp(src + "img", dist + "img", { recursive: true });
+await cp(src + "f", dist + "f", { recursive: true });
 await cp(src + "fonts", dist + "fonts", { recursive: true });
 await cp(src + "static", dist, { recursive: true });
 console.log("built", html.length, "bytes html");
