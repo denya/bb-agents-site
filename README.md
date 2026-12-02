@@ -14,7 +14,7 @@ The screenshots show a demo workspace with made-up agents and data.
 | Path | What it is |
 |---|---|
 | `src/index.html` | The page. `build.mjs` inlines `styles.css` into it. |
-| `src/releases.html` | The release log at `/releases`: one entry per milestone (0.5, 0.4, 0.2–0.3), newest first, written as user scenarios (what a person can now do and how), each with an illustration. Technical, safety-only and approval-plumbing changes stay in the plugin's CHANGELOG; replaced behaviour shows only its final state (Denis, 2026-12-02). Built the same way. |
+| `src/releases.html` | The release log at `/releases`: one entry per milestone (0.5, 0.4, 0.2–0.3), newest first, written as user scenarios (what a person can now do and how), each with an illustration. Technical, safety-only and approval-plumbing changes stay in the plugin's CHANGELOG; replaced behaviour shows only its final state (owner, 2026-12-02). Built the same way. |
 | `src/styles.css`, `src/app.js` | Styles and the small script (copy buttons, search). |
 | `src/f/`, `src/fonts/` | Screenshots (WebP: desk 2240×1330, phone 780×1688, taken on the demo stand with made-up agents only) and the self-hosted font. |
 | `src/static/` | Files copied to the site root: `_headers`, `404.html`, `robots.txt`, `sitemap.xml`, icons, `og.png`. |
@@ -43,3 +43,7 @@ This deploys the Worker `bb-agents-landing` and attaches the custom domain from
 `wrangler.jsonc`. To deploy under another domain, change `routes` there and the
 absolute URLs in `src/index.html`, `src/static/robots.txt` and
 `src/static/sitemap.xml`.
+
+## Pushing
+
+Every push goes through `scripts/ci-local.sh` (the same script GitHub Actions runs): privacy (commit identities are GitHub noreply only; no owner value from the local denylist outside `.privacy-allow`), lint and build. `bun install` sets `core.hooksPath` to `.githooks`, whose pre-push hook runs it. `git push --no-verify` is forbidden.

@@ -1,0 +1,7 @@
+# Values of the owner's private denylist that this public site must show:
+# the GitHub login in links to the public repository, the site's own domain,
+# and a vendor's public documentation path cited as a source.
+denya
+denyamsk
+denyamsk.com
+grok-bot

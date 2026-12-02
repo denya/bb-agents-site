@@ -1,0 +1,31 @@
+# The same gate as the pre-push hook. The owner's denylist comes from the secret
+# PRIVATE_DENYLIST when it is set; without it, identities, lint and build.
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Denylist
+        env:
+          PRIVATE_DENYLIST: ${{ secrets.PRIVATE_DENYLIST }}
+        run: |
+          if [ -n "$PRIVATE_DENYLIST" ]; then
+            umask 077
+            printf '%s\n' "$PRIVATE_DENYLIST" > "$RUNNER_TEMP/denylist"
+            echo "BB_AGENTS_PRIVATE_DENYLIST=$RUNNER_TEMP/denylist" >> "$GITHUB_ENV"
+          fi
+      - run: bun install --frozen-lockfile
+      - name: Gate
+        run: scripts/ci-local.sh

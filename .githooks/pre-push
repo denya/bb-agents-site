@@ -1,0 +1,11 @@
+#!/bin/sh
+# Runs the gate (scripts/ci-local.sh) on everything this push publishes.
+zero=0000000000000000000000000000000000000000
+revs=""
+while read -r local_ref local_sha remote_ref _; do
+  [ "$local_sha" = "$zero" ] && continue
+  revs="$revs $local_sha"
+done
+[ -z "$revs" ] && exit 0
+# shellcheck disable=SC2086
+exec "$(git rev-parse --show-toplevel)/scripts/ci-local.sh" $revs --not "--remotes=$1"
