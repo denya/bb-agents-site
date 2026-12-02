@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bb-agents.denyamsk.com/sitemap.xml

@@ -1,0 +1,12 @@
+import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+const src = new URL("./src/", import.meta.url).pathname, dist = new URL("./dist/", import.meta.url).pathname;
+await rm(dist, { recursive: true, force: true }); await mkdir(dist, { recursive: true });
+const css = (await readFile(src + "styles.css", "utf8")).replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s*\n\s*/g, "").replace(/\s*([{};:,>])\s*/g, "$1").replace(/;}/g, "}");
+let html = await readFile(src + "index.html", "utf8");
+html = html.replace("/*CSS*/", css).replace(/<!--[\s\S]*?-->\n?/g, "");
+await writeFile(dist + "index.html", html);
+await cp(src + "app.js", dist + "app.js");
+await cp(src + "img", dist + "img", { recursive: true });
+await cp(src + "fonts", dist + "fonts", { recursive: true });
+await cp(src + "static", dist, { recursive: true });
+console.log("built", html.length, "bytes html");
