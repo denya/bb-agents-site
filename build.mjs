@@ -1,4 +1,8 @@
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+// Google Analytics 4 Measurement ID ("G-XXXXXXXXXX"). Empty: no gtag, no banner, no GA hosts in the CSP.
+const GA_ID = "";
+if (GA_ID && !/^G-[A-Z0-9]+$/.test(GA_ID)) throw new Error(`GA_ID looks wrong: ${GA_ID}`);
+const gaTag = `<script src="/consent.js" data-ga="${GA_ID}" defer></script>`;
 const src = new URL("./src/", import.meta.url).pathname, dist = new URL("./dist/", import.meta.url).pathname;
 await rm(dist, { recursive: true, force: true }); await mkdir(dist, { recursive: true });
 const css = (await readFile(src + "styles.css", "utf8")).replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s*\n\s*/g, "").replace(/\s*([{};:,>])\s*/g, "$1").replace(/;}/g, "}");
@@ -23,6 +27,10 @@ html = html.replace(/<x-player ([^>]*)><\/x-player>/g, (_, attrs) => {
   return `<div class="player"${fs.length > 1 ? " data-player" : ""}><div class="win${a.phone ? " ph" : ""}${a.crop ? " crop" : ""}${a.n === "onboard" ? " tall" : ""}"${a.crop ? ` style="--ar:${cw}/${ch}"` : ""}><div class="scr">${pics}</div></div>${steps}</div>`;
 });
 html = html.replace("/*CSS*/", css).replace(/<!--[\s\S]*?-->\n?/g, "");
+if (GA_ID) {
+  html = html.replace("</head>", `${gaTag}\n</head>`)
+    .replace(/(<nav aria-label="Footer">[\s\S]*?)(\n\s*<\/nav>)/, '$1\n      <a href="#" data-cookies>Cookie settings</a>$2');
+}
 await writeFile(`${dist}${page}.html`, html);
 console.log("built", page, html.length, "bytes html");
 }
@@ -30,3 +38,12 @@ await cp(src + "app.js", dist + "app.js");
 await cp(src + "f", dist + "f", { recursive: true });
 await cp(src + "fonts", dist + "fonts", { recursive: true });
 await cp(src + "static", dist, { recursive: true });
+if (GA_ID) {
+  await cp(`${src}consent.js`, `${dist}consent.js`);
+  const p404 = `${dist}404.html`;
+  await writeFile(p404, (await readFile(p404, "utf8")).replace("</html>", `${gaTag}</html>`));
+  const ga = { "script-src": "https://www.googletagmanager.com", "img-src": "https://*.google-analytics.com https://*.googletagmanager.com", "connect-src": "https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com" };
+  const ph = `${dist}_headers`;
+  await writeFile(ph, (await readFile(ph, "utf8")).replace(/^(\s*Content-Security-Policy:)(.*)$/m, (_, k, v) => `${k}${v.replace(/(script-src|img-src|connect-src) ([^;]*)/g, (_, d, list) => `${d} ${list} ${ga[d]}`)}`));
+  console.log("GA4 on:", GA_ID);
+}
