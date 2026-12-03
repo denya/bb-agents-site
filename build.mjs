@@ -1,6 +1,6 @@
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 // Google Analytics 4 Measurement ID ("G-XXXXXXXXXX"). Empty: no gtag, no banner, no GA hosts in the CSP.
-const GA_ID = "";
+const GA_ID = "G-BNSBYPSJL2";
 if (GA_ID && !/^G-[A-Z0-9]+$/.test(GA_ID)) throw new Error(`GA_ID looks wrong: ${GA_ID}`);
 const gaTag = `<script src="/consent.js" data-ga="${GA_ID}" defer></script>`;
 const src = new URL("./src/", import.meta.url).pathname, dist = new URL("./dist/", import.meta.url).pathname;
