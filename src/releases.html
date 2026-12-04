@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Release log: Agents for BB</title>
-<meta name="description" content="What each big release of Agents for BB lets you do, in plain words. Latest: 0.5.21, 3 December 2026.">
+<meta name="description" content="What each big release of Agents for BB lets you do, in plain words. Latest: 0.9.4, 4 December 2026.">
 <link rel="canonical" href="https://bb-agents.denyamsk.com/releases">
 <meta name="theme-color" content="#181818">
 <meta name="color-scheme" content="dark">
@@ -46,10 +46,30 @@
     <h1>What you can do now</h1>
     <p>What each big release lets you do, newest first. Small fixes, technical changes and safety work are in the <a href="https://github.com/denya/bb-plugin-agents/blob/main/CHANGELOG.md">changelog on GitHub</a>.</p>
     <ol class="ms">
+      <li id="v0.9">
+        <span class="v">0.6 to 0.9 · versions 0.6.0 to 0.9.4 · 4&nbsp;Dec&nbsp;2026</span>
+        <h2>Agents hand over the whole picture</h2>
+        <p class="lead">When one agent passes work to another, the full request goes with it: your exact words and the table or list you answered. Nothing is shortened on the way. An agent that gets a job outside its topic sends it back with a reason.</p>
+        <figure class="ill">
+          <div class="flow">
+            <div class="node"><b>You</b><span>answer Family's list of five flats in Lisbon</span><q>Check 2 and 3 against our budget.</q><small>A short reply</small></div>
+            <div class="arr" aria-hidden="true">→</div>
+            <div class="node"><b>Family</b><span>puts the whole list and your words on the trip's task card, then asks Money</span><small>Nothing cut</small></div>
+            <div class="arr" aria-hidden="true">→</div>
+            <div class="node"><b>Money</b><span>reads the card and checks flats 2 and 3 from the same list</span><small>The right two flats</small></div>
+          </div>
+          <figcaption>A made-up example with the demo team.</figcaption>
+        </figure>
+        <ul class="sc">
+          <li><h3>Reply to a list, and the next agent sees the same list</h3><p>Family shows you five flats. You answer: <q>Check 2 and 3 against our budget.</q> Money gets the same list and your words on the trip's task card, so it checks the flats you meant, not two from another list.</p></li>
+          <li><h3>An agent sends back work that is not its job</h3><p>Family gets a question about the car sale. Before it starts, it sends the request back once, says why and suggests Car Sale.</p></li>
+          <li><h3>Sign in again from the chat</h3><p>If a model's sign-in runs out, the chat shows a sign-in link and Retry. These messages, and quiet routine results, come in English, Russian or Spanish.</p></li>
+        </ul>
+      </li>
       <li id="v0.5">
-        <span class="v">0.5 · versions 0.5.0 to 0.5.21 · 3&nbsp;Dec&nbsp;2026</span>
+        <span class="v">0.5 · versions 0.5.0 to 0.5.33 · 3&nbsp;Dec&nbsp;2026</span>
         <h2>Agents work on their own, in your language</h2>
-        <p class="lead">Write to agents in any language. Routines sign in to sites, take screenshots and download files by themselves. Agents read your other threads for context and pass your words to each other, so the work goes on without you. Files an agent names in its answer open with one click.</p>
+        <p class="lead">Write to agents in any language. Routines sign in to sites, take screenshots and download files by themselves. Agents read your other threads for context and pass your words to each other, so the work goes on without you. Files and folders an agent names in its answer open with one click.</p>
         <figure class="ill">
           <div class="flow">
             <div class="node"><b>You</b><span>write to Money in Spanish</span><q>Cada mes, descarga la factura de la luz.</q><small>Any language</small></div>
@@ -69,6 +89,8 @@
           <li><h3>Every task says who it is for and why</h3><p>Each piece of background work knows who asked for it: you, another agent, a routine or the agent itself. If you said why you need it, the reason stays with the work and with every follow-up.</p></li>
           <li><h3>Run the team through one agent</h3><p>Tell your lead agent: <q>Make Money's and Family's routines stop clashing.</q> It changes both agents' routines itself. Star an agent you trust in Settings, and its requests to other agents count as yours: it can change their routines, notes and setup for you.</p></li>
           <li><h3>Tell an agent to set itself up</h3><p>Tell Money in its chat: <q>From now on you may use the energy supplier's site.</q> Money gives itself access to that site and carries on. It changes its own routines, notes and settings the same way, when your own message asks for it.</p></li>
+          <li><h3>Your own requests start at once</h3><p>Write twenty requests in a row, and twenty pieces of work start at once. Work that agents or routines start waits for a free slot. Set how many run side by side for each agent in its Settings, under Parallel workers.</p></li>
+          <li><h3>See what is running now, on a phone too</h3><p>A bar above the message box lists the agent's work in progress, with its model and how long it has run. Tap a line to open that work. What you write reaches work in progress at once, even when another agent passes your words on.</p></li>
           <li><h3>A routine asks the agent who knows</h3><p>Money's monthly routine sees that the electricity bill doubled. It asks Family whether guests stayed that month, and the answer reaches Money without you passing it on.</p></li>
           <li><h3>Reply to a routine's report, and the agent acts</h3><p>A morning routine reports that a cheaper car was listed. You answer in the same chat: <q>Lower ours to €11,500.</q> The agent starts that work at once.</p></li>
           <li><h3>Give an agent's work its own model</h3><p>In an agent's Settings, under Models, pick one model for its chat and another for its work. Money chats on Opus and checks every budget on Gemini Neon, even when another agent or a routine asks for the check.</p></li>
