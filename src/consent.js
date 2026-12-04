@@ -61,11 +61,17 @@
       bar.setAttribute("role", "region");
       bar.setAttribute("aria-label", "Cookie consent");
       bar.innerHTML = '<p>We use cookies for anonymous visit statistics.</p><div><button type="button" class="ck-no">Decline</button><button type="button" class="ck-ok">Accept</button></div>';
-      bar.querySelector(".ck-ok").addEventListener("click", () => { save("granted"); grant(); bar.hidden = true; });
-      bar.querySelector(".ck-no").addEventListener("click", () => { save("denied"); deny(); bar.hidden = true; });
+      bar.querySelector(".ck-ok").addEventListener("click", () => { save("granted"); grant(); hide(); });
+      bar.querySelector(".ck-no").addEventListener("click", () => { save("denied"); deny(); hide(); });
       document.body.append(bar);
     }
     bar.hidden = false;
+    // keep the footer links reachable while the banner is open
+    document.body.style.paddingBottom = `${bar.offsetHeight + 32}px`;
+  };
+  const hide = () => {
+    bar.hidden = true;
+    document.body.style.paddingBottom = "";
   };
 
   const choice = read();
