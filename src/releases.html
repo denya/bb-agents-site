@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Release log: Agents for BB</title>
-<meta name="description" content="What each big release of Agents for BB lets you do, in plain words. Latest: 0.9.6, 4 December 2026.">
+<meta name="description" content="What each big release of Agents for BB lets you do, in plain words. Latest: 0.9.13, 9 December 2026.">
 <link rel="canonical" href="https://bb-agents.denyamsk.com/releases">
 <meta name="theme-color" content="#181818">
 <meta name="color-scheme" content="dark">
@@ -47,7 +47,7 @@
     <p>What each big release lets you do, newest first. Small fixes, technical changes and safety work are in the <a href="https://github.com/denya/bb-plugin-agents/blob/main/CHANGELOG.md">changelog on GitHub</a>.</p>
     <ol class="ms">
       <li id="v0.9">
-        <span class="v">0.6 to 0.9&nbsp;· versions 0.6.0 to 0.9.6&nbsp;· 4&nbsp;Dec&nbsp;2026</span>
+        <span class="v">0.6 to 0.9&nbsp;· versions 0.6.0 to 0.9.13&nbsp;· 9&nbsp;Dec&nbsp;2026</span>
         <h2>Agents hand over the whole picture</h2>
         <p class="lead">When one agent passes work to another, the full request goes with it: your exact words and the table or list you answered. Nothing is shortened on the way. An agent that gets a job outside its topic sends it back with a reason.</p>
         <figure class="ill">
@@ -61,7 +61,7 @@
           <figcaption>A made-up example with the demo team.</figcaption>
         </figure>
         <ul class="sc">
-          <li><h3>Reply to a list, and the next agent sees the same list</h3><p>Family shows you five flats. You answer: <q>Check 2 and 3 against our budget.</q> Money gets the same list and your words on the trip's task card, so it checks the flats you meant, not two from another list.</p></li>
+          <li><h3>Reply to a list, and the next agent sees the same list</h3><p>Family shows you five flats. You answer: <q>Check 2 and 3 against our budget.</q> Money gets the same list and your words on the trip's task card, so it checks the flats you meant, not two from another list. It gets the words behind this job, not the first message of the chat.</p></li>
           <li><h3>An agent sends back work that is not its job</h3><p>Family gets a question about the car sale. Before it starts, it sends the request back once, says why and suggests Car Sale.</p></li>
           <li><h3>Sign in again from the chat</h3><p>If a model's sign-in runs out, the chat shows a sign-in link and Retry. These messages, and quiet routine results, come in English, Russian or Spanish.</p></li>
           <li><h3>Name a model, and that model does the work</h3><p>Ask Money to check the budget on Gemini Neon. The work runs on Neon even if the chat menu shows another model, and the result says which model ran.</p></li>
@@ -69,6 +69,12 @@
           <li><h3>See what an agent is doing right now</h3><p>Open an agent's panel to see its card, About and settings in one place, what its running work is doing now, and the full result of finished work without leaving the chat.</p></li>
           <li><h3>Give an agent a new skill from the chat</h3><p>Tell Money to use your monthly budget checklist from now on. Money adds the checklist to its own skills, and you can ask it later to swap or drop it.</p></li>
           <li><h3>See each agent's latest answer in the list</h3><p>The agent list shows the last thing each agent told you, not your own last message, so you see where every topic stands at a glance.</p></li>
+          <li><h3>Task cards read cleanly in the chat</h3><p>When Family mentions the trip's task card, the chat shows the card's own text, with no leftover links. A quoted reply shows the card's number and title, not raw markup.</p></li>
+          <li><h3>Change a message that is still waiting</h3><p>You asked Money to book the cheaper flat, then edit the message before it starts: <q>Hold the booking, just compare prices.</q> Money works from your edited words, not the first version.</p></li>
+          <li><h3>Switch models and keep the work going</h3><p>Money is comparing flats. Change the model for its work, then ask it to check whether the rent includes bills. Your follow-up runs on the new model, with the context and files Money already has. You can also switch the chat's model and carry on where you left off.</p></li>
+          <li><h3>One question, one answer</h3><p>You ask Money if the February trip fits the budget. Money answers in its own words, and the result of its background work folds into one line with an Open link, so you read the numbers once. If Money adds nothing of its own, you see the full result as before.</p></li>
+          <li><h3>Read results without pressing a button</h3><p>Results show in full right away. Only very long reports, more than about one and a half screens, fold under Show full result.</p></li>
+          <li><h3>Ask an agent to rewrite its routine</h3><p>Tell Money: <q>Change the monthly bill routine: check the water bill too.</q> Money rewrites its own routine, even when its background work prepares the new text. You do not paste it in yourself.</p></li>
         </ul>
       </li>
       <li id="v0.5">
