@@ -1,5 +1,6 @@
 # The same gate as the pre-push hook. The owner's denylist comes from the secret
-# PRIVATE_DENYLIST when it is set; without it, identities, lint and build.
+# PRIVATE_DENYLIST when it is set; without it (a fork's pull request), identities,
+# security, lint and build.
 name: ci
 on:
   push:
@@ -14,6 +15,19 @@ jobs:
         with:
           fetch-depth: 0
       - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: .bun-version
+      # The gate's secret scan: the pinned gitleaks of .gitleaks-version, checked
+      # against the release's published checksum (a new version needs a new checksum).
+      - name: gitleaks
+        run: |
+          v="$(tr -d ' \n' < .gitleaks-version)"
+          f="gitleaks_${v}_linux_x64.tar.gz"
+          curl -fsSLo "$RUNNER_TEMP/$f" "https://github.com/gitleaks/gitleaks/releases/download/v$v/$f"
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $RUNNER_TEMP/$f" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/bin"
+          tar -xzf "$RUNNER_TEMP/$f" -C "$RUNNER_TEMP/bin" gitleaks
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
       - uses: actions/setup-node@v4
         with:
           node-version: 22

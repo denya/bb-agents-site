@@ -1,0 +1,3 @@
+# gitleaks (AGT-458, D-084): the default rules. Pinned version: .gitleaks-version.
+[extend]
+useDefault = true
