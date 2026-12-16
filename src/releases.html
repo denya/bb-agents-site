@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Release log: Agents for BB</title>
-<meta name="description" content="What each big release of Agents for BB lets you do, in plain words. Latest: 0.10.4, 12 December 2026.">
+<meta name="description" content="What each big release of Agents for BB lets you do, in plain words. Latest: 0.10.5, 16 December 2026.">
 <link rel="canonical" href="https://bb-agents.denyamsk.com/releases">
 <meta name="theme-color" content="#181818">
 <meta name="color-scheme" content="dark">
@@ -46,6 +46,24 @@
     <h1>What you can do now</h1>
     <p>What each big release lets you do, newest first. Small fixes, technical changes and safety work are in the <a href="https://github.com/denya/bb-plugin-agents/blob/main/CHANGELOG.md">changelog on GitHub</a>.</p>
     <ol class="ms">
+      <li id="v0.10.5">
+        <span class="v">0.10.5&nbsp;· 16&nbsp;Dec&nbsp;2026</span>
+        <h2>Find your place in a long chat</h2>
+        <ul class="sc">
+          <li><h3>Scroll back without losing your spot</h3><p>Long chats open faster and stay put as older messages load. Related results appear together. Expand the details when you want to check a source.</p></li>
+          <li><h3>Keep a task moving</h3><p>If a model runs out of credits, your agent can switch to another eligible model and carry on.</p></li>
+          <li><h3>Draft a reply in another language</h3><p>Ask for a reply in Spanish to an email in English. Your agent writes the reply in Spanish and leaves the quoted email and your signature intact.</p></li>
+        </ul>
+        <figure class="ill">
+          <div class="flow">
+            <div class="node"><b>Incoming email</b><q>Can we meet on Friday?</q><small>English</small></div>
+            <div class="arr" aria-hidden="true">→</div>
+            <div class="node"><b>You</b><q>Draft a reply in Spanish. Suggest 10 am.</q></div>
+            <div class="arr" aria-hidden="true">→</div>
+            <div class="node"><b>Draft</b><q lang="es">¿Te va bien el viernes a las diez de la mañana?</q><small>Original email below</small></div>
+          </div>
+        </figure>
+      </li>
       <li id="v0.10.4">
         <span class="v">0.10.4&nbsp;· 12&nbsp;Dec&nbsp;2026</span>
         <h2>Agents stay ready across reloads</h2>
