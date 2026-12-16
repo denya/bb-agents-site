@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Release log: Agents for BB</title>
-<meta name="description" content="What each big release of Agents for BB lets you do, in plain words. Latest: 0.10.0, 11 December 2026.">
+<meta name="description" content="What each big release of Agents for BB lets you do, in plain words. Latest: 0.10.5, 16 December 2026.">
 <link rel="canonical" href="https://bb-agents.denyamsk.com/releases">
 <meta name="theme-color" content="#181818">
 <meta name="color-scheme" content="dark">
@@ -46,6 +46,57 @@
     <h1>What you can do now</h1>
     <p>What each big release lets you do, newest first. Small fixes, technical changes and safety work are in the <a href="https://github.com/denya/bb-plugin-agents/blob/main/CHANGELOG.md">changelog on GitHub</a>.</p>
     <ol class="ms">
+      <li id="v0.10.5">
+        <span class="v">0.10.5&nbsp;· 16&nbsp;Dec&nbsp;2026</span>
+        <h2>Find your place in a long chat</h2>
+        <ul class="sc">
+          <li><h3>Scroll back without losing your spot</h3><p>Long chats open faster and stay put as older messages load. Related results appear together. Expand the details when you want to check a source.</p></li>
+          <li><h3>Keep a task moving</h3><p>If a model runs out of credits, your agent can switch to another eligible model and carry on.</p></li>
+          <li><h3>Draft a reply in another language</h3><p>Ask for a reply in Spanish to an email in English. Your agent writes the reply in Spanish and leaves the quoted email and your signature intact.</p></li>
+        </ul>
+        <figure class="ill">
+          <div class="flow">
+            <div class="node"><b>Incoming email</b><q>Can we meet on Friday?</q><small>English</small></div>
+            <div class="arr" aria-hidden="true">→</div>
+            <div class="node"><b>You</b><q>Draft a reply in Spanish. Suggest 10 am.</q></div>
+            <div class="arr" aria-hidden="true">→</div>
+            <div class="node"><b>Draft</b><q lang="es">¿Te va bien el viernes a las diez de la mañana?</q><small>Original email below</small></div>
+          </div>
+        </figure>
+      </li>
+      <li id="v0.10.4">
+        <span class="v">0.10.4&nbsp;· 12&nbsp;Dec&nbsp;2026</span>
+        <h2>Agents stay ready across reloads</h2>
+        <ul class="sc">
+          <li><h3>Keep agent tools if a skill is missing</h3><p>Moving or reloading the plugin folder no longer leaves an agent without its tools when a built-in skill is temporarily unavailable.</p></li>
+          <li><h3>Spot missing skills in health checks</h3><p>The plugin’s doctor check now flags any missing built-in skills so you can see what needs attention.</p></li>
+        </ul>
+      </li>
+      <li id="v0.10.3">
+        <span class="v">0.10.3&nbsp;· 12&nbsp;Dec&nbsp;2026</span>
+        <h2>More room on small screens</h2>
+        <ul class="sc">
+          <li><h3>Read full agent names on iPhone</h3><p>The agent list takes up less space and shows names in full.</p></li>
+          <li><h3>See full titles for running tasks</h3><p>A simpler task bar fits full titles on narrow screens.</p></li>
+        </ul>
+      </li>
+      <li id="v0.10.2">
+        <span class="v">0.10.2&nbsp;· 11&nbsp;Dec&nbsp;2026</span>
+        <h2>Task cards at a glance</h2>
+        <ul class="sc">
+          <li><h3>Open tasks from chat</h3><p>Click or tap the card’s title to open the task. Tags and status are visible at a glance. Use Show more to read a long description in the chat.</p></li>
+          <li><h3>Keep your chosen model for coding</h3><p>Coding tasks use the default model you chose for the agent’s work, including Gemini 4 Neon.</p></li>
+        </ul>
+      </li>
+      <li id="v0.10.1">
+        <span class="v">0.10.1&nbsp;· 11&nbsp;Dec&nbsp;2026</span>
+        <h2>Easier to stay in the chat</h2>
+        <ul class="sc">
+          <li><h3>Paste long text on iPhone</h3><p>The chat stays in place when you paste long text into the message box.</p></li>
+          <li><h3>Find your selected agent</h3><p>The list highlights your selected agent and scrolls it into view on desktop and iPhone.</p></li>
+          <li><h3>Stop a voice recording</h3><p>The Stop button is easy to see in both themes and keeps focus in the message box.</p></li>
+        </ul>
+      </li>
       <li id="v0.10.0">
         <span class="v">0.10.0&nbsp;· 11&nbsp;Dec&nbsp;2026</span>
         <h2>Less back-and-forth with your agents</h2>
