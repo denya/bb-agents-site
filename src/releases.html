@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Release log: Agents for BB</title>
-<meta name="description" content="What each big release of Agents for BB lets you do, in plain words. Latest: 0.10.6, 16 December 2026.">
+<meta name="description" content="What each big release of Agents for BB lets you do, in plain words. Latest: 0.11.0, 17 December 2026.">
 <link rel="canonical" href="https://bb-agents.denyamsk.com/releases">
 <meta name="theme-color" content="#181818">
 <meta name="color-scheme" content="dark">
@@ -46,6 +46,25 @@
     <h1>What you can do now</h1>
     <p>What each big release lets you do, newest first. Small fixes, technical changes and safety work are in the <a href="https://github.com/denya/bb-plugin-agents/blob/main/CHANGELOG.md">changelog on GitHub</a>.</p>
     <ol class="ms">
+      <li id="v0.11.0">
+        <span class="v">0.11.0&nbsp;· 17&nbsp;Dec&nbsp;2026</span>
+        <h2>A clean chat and clear handoffs</h2>
+        <ul class="sc">
+          <li><h3>Read answers as they arrive</h3><p>An agent’s answer appears as soon as it is written, even while the rest of the work goes on. Messages between agents and status notes fold into one Activity line you can open. What waits for you stays in view.</p></li>
+          <li><h3>Let agents hand work to each other</h3><p>Each agent gets its own assignment with your words beside it. One job can wait for another and then starts by itself. Cancel a request and its work stops.</p></li>
+          <li><h3>Give big tasks to a team</h3><p>An agent can split a task into parts and give a hard part to a stronger model.</p></li>
+          <li><h3>Get interrupted less</h3><p>Agents read files and tidy their own work without asking you. Routines that could not start try again by themselves, and a check that finds nothing new ends quietly.</p></li>
+        </ul>
+        <figure class="ill">
+          <div class="flow">
+            <div class="node"><b>You</b><q>Compare three flats and book viewings for the best two.</q></div>
+            <div class="arr" aria-hidden="true">→</div>
+            <div class="node"><b>Researcher</b><q>Compares the flats</q><small>Starts now</small></div>
+            <div class="arr" aria-hidden="true">→</div>
+            <div class="node"><b>Assistant</b><q>Drafts the viewing requests</q><small>Starts after the comparison</small></div>
+          </div>
+        </figure>
+      </li>
       <li id="v0.10.6">
         <span class="v">0.10.6&nbsp;· 16&nbsp;Dec&nbsp;2026</span>
         <h2>Keep reading while a question waits</h2>
