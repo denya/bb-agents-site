@@ -157,7 +157,7 @@ kbd{font:500 12px var(--font-mono);border:1px solid var(--border);border-bottom-
 .rel ul li{margin:0 0 6px}
 @media (max-width:600px){.rel>li{grid-template-columns:1fr;gap:6px}}
 .ms{list-style:none;margin:40px 0 0;padding:0}
-.ms>li{padding:44px 0 8px;border-top:1px solid var(--border-soft)}
+.ms>li{scroll-margin-top:24px;padding:44px 0 8px;border-top:1px solid var(--border-soft)}
 .ms .v{font:500 12.5px var(--font-mono);color:var(--subtle);text-transform:uppercase;letter-spacing:.07em}
 .ms h2{font-size:clamp(24px,3.4vw,32px);margin:10px 0 10px}
 .ms .lead{color:var(--dim);font-size:17px;margin:0 0 22px}
