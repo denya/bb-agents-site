@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Release log: Agents for BB</title>
-<meta name="description" content="What each big release of Agents for BB lets you do, in plain words. Latest: 0.11.3, 20 December 2026.">
+<meta name="description" content="What each big release of Agents for BB lets you do, in plain words. Latest: 0.11.4, 26 December 2026.">
 <link rel="canonical" href="https://bb-agents.denyamsk.com/releases">
 <meta name="theme-color" content="#181818">
 <meta name="color-scheme" content="dark">
@@ -46,6 +46,25 @@
     <h1>What you can do now</h1>
     <p>What each big release lets you do, newest first. Small fixes, technical changes and safety work are in the <a href="https://github.com/denya/bb-plugin-agents/blob/main/CHANGELOG.md">changelog on GitHub</a>.</p>
     <ol class="ms">
+      <li id="v0.11.4">
+        <span class="v">0.11.4&nbsp;· 26&nbsp;Dec&nbsp;2026</span>
+        <h2>Compact agent exchanges and cleaner answers</h2>
+        <ul class="sc">
+          <li><h3>Follow agent-to-agent exchanges in one row</h3><p>When one agent asks another for help, the request and reply stay together in a single quiet row with both avatars and a live status line. Open it in place to read the steps in order without digging through Activity.</p></li>
+          <li><h3>Read one summary instead of duplicate reports</h3><p>When an agent’s reply already carries the key facts from a finished task or routine, the longer background report folds away automatically while its files and charts stay visible under the reply. Brief acknowledgements leave the full report open.</p></li>
+          <li><h3>See all work, threads, and saved items in the overview</h3><p>The overview now shows running, waiting, and failed work across your whole team with Retry and Close actions, plus team-wide lists of all threads and saved items.</p></li>
+          <li><h3>Keep replies in order</h3><p>Answers stay in the order they arrived with reply links back to the question, and an agent’s thread links straight to its chat.</p></li>
+        </ul>
+        <figure class="ill">
+          <div class="flow">
+            <div class="node"><b>Request</b><span>Travel asks Money to check the trip budget</span><small>One compact row</small></div>
+            <div class="arr" aria-hidden="true">→</div>
+            <div class="node"><b>Reply</b><span>Money sends back the limit and currency notes</span><small>Expands in place</small></div>
+            <div class="arr" aria-hidden="true">→</div>
+            <div class="node"><b>Your chat</b><span>Travel gives one summary with the chart attached</span><small>No duplicate report</small></div>
+          </div>
+        </figure>
+      </li>
       <li id="v0.11.3">
         <span class="v">0.11.3&nbsp;· 20&nbsp;Dec&nbsp;2026</span>
         <h2>Smoother scheduled routines</h2>
