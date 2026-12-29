@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agents for BB: a team of AI agents on any model</title>
-<meta name="description" content="Ask one agent for a whole team on Claude, Codex, Gemini or Grok. The agents work on their own, run routines and check each other's work, on any topic. A free BB plugin.">
+<meta name="description" content="One chat runs a whole team of AI agents on Claude, Codex, Gemini or Grok. They ask each other, run routines and bring you one answer. A free BB plugin.">
 <link rel="canonical" href="https://bb-agents.denyamsk.com/">
 <meta name="theme-color" content="#181818">
 <meta name="color-scheme" content="dark">
@@ -17,7 +17,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://bb-agents.denyamsk.com/">
 <meta property="og:title" content="Agents for BB: ask for a team, then only decide">
-<meta property="og:description" content="Ask one agent for a team: a CTO on Fable, a product manager on Opus, code reviews on Gemini. They start the work, run routines and settle questions between themselves. You only decide. Free and open source.">
+<meta property="og:description" content="Ask one agent. It asks the rest of the team, each on its own model, and brings you one answer. You only decide. Free and open source.">
 <meta property="og:image" content="https://bb-agents.denyamsk.com/og.png">
 <meta property="og:image:secure_url" content="https://bb-agents.denyamsk.com/og.png">
 <meta property="og:image:type" content="image/png">
@@ -54,7 +54,7 @@
       "downloadUrl": "https://getbb.app/marketplace/agents",
       "installUrl": "https://getbb.app/marketplace/agents",
       "image": "https://bb-agents.denyamsk.com/og.png",
-      "screenshot": "https://bb-agents.denyamsk.com/f/desk-board-0.webp",
+      "screenshot": "https://bb-agents.denyamsk.com/f/film.webp",
       "featureList": [
         "Create agents by asking an agent",
         "One chat, memory, skills and model per agent",
@@ -64,7 +64,7 @@
         "Routines that open sites, sign in and fill forms on their own",
         "A second model checks important results",
         "Agents create new agents when you ask",
-        "Board of all agents and Cmd+K agent switcher",
+        "One overview of running, waiting and failed work across all agents",
         "Plain files on your own computer"
       ],
       "sameAs": ["https://github.com/denya/bb-plugin-agents", "https://getbb.app/marketplace/agents"]
@@ -88,142 +88,147 @@
   <div class="wrap">
     <a class="brand" href="/">Agents <span>for BB</span></a>
     <nav class="nav" aria-label="Page">
-      <a href="#start">Get started</a>
-      <a href="#features">Features</a>
+      <a href="#explore">Try the chat</a>
+      <a href="#start">Your team</a>
       <a href="#install">Install</a>
       <a href="#compare">vs Grok Bot</a>
       <a href="/releases">Releases</a>
       <a href="https://github.com/denya/bb-plugin-agents">GitHub</a>
     </nav>
     <a class="mob" href="#install">Install</a>
-    <button class="kbtn" type="button" data-openk aria-label="Search this page"><span class="modk">⌘</span>K</button>
+    <button class="kbtn" type="button" data-openk aria-label="Search this page"><span class="desk"><span class="modk">⌘</span>K</span><span class="hand">Search</span></button>
   </div>
 </header>
 
 <main id="main">
 <section class="hero center">
   <div class="wrap">
-    <a class="pill" href="/releases"><b>New</b> 0.11.4: compact agent exchanges, cleaner answers →</a>
-    <h1>Your AI agents work.<br>You only decide.</h1>
-    <p class="lede">Ask one agent to set up a team, on any topic. Each agent runs on the model that suits its job. They split the work, check each other and come back with one answer.</p>
+    <a class="pill" href="/releases"><b>New</b> 0.11.4: see who said what →</a>
+    <h1>Your AI agents work<br>You only decide</h1>
+    <p class="lede">Ask one agent. It asks the rest of the team, each agent on the model that suits its job, and brings you one answer.</p>
     <div class="btns">
       <a class="btn btn-main" href="https://getbb.app/marketplace/agents">Install from BB Marketplace</a>
-      <a class="btn" href="https://github.com/denya/bb-plugin-agents">View on GitHub</a>
+      <a class="btn" href="#explore">Try the chat</a>
     </div>
     <p class="cmdline">Free · MIT licence · runs inside BB on your computer</p>
     <div class="stage">
-      <x-player data-n="board" data-f="0" data-alt="The Agents board in BB: a personal team (Floquet, Money, Family, Home, Car Sale, Groceries) and a product team, with what each agent is working on" data-eager></x-player>
+      <x-film data-n="film" data-w="1920" data-h="1080" data-tw="1080" data-th="1350" data-sound data-eager data-alt="A 27-second film of Agents in BB. You ask the CTO agent if offline mode can ship in January. It asks the Code Architect, the CPO and the UX Designer at the same time, then gives one answer: yes, in January, with one cut. You reply “Do it” and the work starts."></x-film>
     </div>
     <p class="providers"><span>Every agent and worker can run on</span> <b>Claude Code</b> <b>Codex</b> <b>Gemini</b> <b>Grok</b> <b>Cursor</b> <span>or any BB provider</span></p>
+  </div>
+</section>
+
+<section class="sec" id="explore">
+  <div class="narrow">
+    <div class="sec-h">
+      <span class="eyebrow">Try the chat</span>
+      <h2>One question, the whole team</h2>
+      <p>Open any row to read what one agent asked another. Then make the decision.</p>
+    </div>
+    <fieldset class="seg" aria-label="Choose a team" hidden>
+      <button type="button" data-panel="product" aria-pressed="true">Product team</button>
+      <button type="button" data-panel="personal" aria-pressed="false">Personal team</button>
+    </fieldset>
+    <div class="demo">
+      <section class="chat" id="p-product" aria-label="CTO's chat">
+        <div class="bar"><span aria-hidden="true">🧠</span> CTO</div>
+        <div class="msgs">
+          <p class="you">Offline mode: can we ship it in the January release?</p>
+          <div class="xs">
+          <details class="x" id="x-architect" open>
+            <summary><span class="wire" aria-hidden="true"><i>🧠</i><b></b><i>📐</i></span><span class="who">→ Code Architect</span><span class="last">About 8 working days</span><span class="st" data-done="9:50">9:50</span></summary>
+            <div class="in"><p><b>CTO asked</b>How big is offline sync for habits and streaks? An estimate and the main risk.</p><p><b>Code Architect answered</b>About 8 working days: a local queue and one merge rule per habit. Main risk: a streak counted twice after a merge.</p></div>
+          </details>
+          <details class="x" id="x-cpo">
+            <summary><span class="wire" aria-hidden="true"><i>🧠</i><b></b><i>🎯</i></span><span class="who">→ CPO</span><span class="last">Yes, it is the top request</span><span class="st" data-done="9:46">9:46</span></summary>
+            <div class="in"><p><b>CTO asked</b>Is offline mode in the January scope, and what would it push out?</p><p><b>CPO answered</b>Yes, it is the top request: 41 of 120 interviews. It pushes the widgets redesign to February.</p></div>
+          </details>
+          <details class="x" id="x-designer">
+            <summary><span class="wire" aria-hidden="true"><i>🧠</i><b></b><i>🎨</i></span><span class="who">→ UX Designer</span><span class="last">One thin line under the header</span><span class="st" data-done="9:48">9:48</span></summary>
+            <div class="in"><p><b>CTO asked</b>What does the user see while the app is offline?</p><p><b>UX Designer answered</b>One thin line under the header with the last sync time. Ready, checked at 390 px.</p></div>
+          </details>
+          </div>
+          <div class="ans"><p><b>Yes, in January, with one cut</b></p><ul><li><b>Size:</b> about 8 working days. The release has 11 left.</li><li><b>Scope:</b> it is the top request. Widgets move to February.</li><li><b>Cut:</b> no offline edits of past days. That is where streaks break.</li></ul></div>
+          <button class="btn btn-main doit" type="button" hidden>Do it</button>
+          <div class="started" role="status" data-work="Offline sync: the local queue"></div>
+        </div>
+      </section>
+      <section class="chat" id="p-personal" aria-label="Money's chat">
+        <div class="bar"><span aria-hidden="true">💶</span> Money</div>
+        <div class="msgs">
+          <p class="you">Can we afford Lisbon in February?</p>
+          <div class="xs">
+          <details class="x" id="x-family" open>
+            <summary><span class="wire" aria-hidden="true"><i>💶</i><b></b><i>🧭</i></span><span class="who">→ Family</span><span class="last">€961 for two</span><span class="st" data-done="18:22">18:22</span></summary>
+            <div class="in"><p><b>Money asked</b>What does the February trip to Lisbon cost for two?</p><p><b>Family answered</b>€961: flights €318, four nights €520, local transport and museums €123.</p></div>
+          </details>
+          <details class="x" id="x-home">
+            <summary><span class="wire" aria-hidden="true"><i>💶</i><b></b><i>🏠</i></span><span class="who">→ Home</span><span class="last">One bill, about €84</span><span class="st" data-done="18:21">18:21</span></summary>
+            <div class="in"><p><b>Money asked</b>Are there big bills in February?</p><p><b>Home answered</b>One: electricity, about €84.</p></div>
+          </details>
+          </div>
+          <div class="ans"><p><b>Yes, it fits</b></p><ul><li><b>Cost:</b> €961 for two.</li><li><b>Budget:</b> February has €1,080 free.</li><li><b>Left:</b> €35 after the trip and the electricity bill.</li></ul></div>
+          <button class="btn btn-main doit" type="button" hidden>Do it</button>
+          <div class="started" role="status" data-work="Lisbon: hold the flights and the flat"></div>
+        </div>
+      </section>
+    </div>
+    <p class="note">Scripted demo · Fictional agents and data</p>
   </div>
 </section>
 
 <section class="sec" id="start">
   <div class="wrap">
     <div class="sec-h">
-      <span class="eyebrow">Get started</span>
-      <h2>Start by asking for a team</h2>
-      <p>You do not build agents by hand. Your first agent, Floquet, builds them for you: tell it what team you need and which models you trust for what.</p>
+      <span class="eyebrow">Your team</span>
+      <h2>Ask for your own team</h2>
+      <p>You do not set agents up by hand. Choose who you need, copy the request and paste it to Floquet, the first agent in the plugin. It proposes the team and creates it when you say yes.</p>
     </div>
-    <ol class="onb">
-      <li><h3>Ask</h3><p><q>Make me a product team for Tidepool: a CTO, a CPO, a product manager, a code architect and a UX designer.</q></p></li>
-      <li><h3>Check the plan</h3><p>Floquet proposes each agent, its job and its model, from your model rules. Or say it: <q>CTO on Fable, code reviews on Gemini Neon.</q></p></li>
-      <li><h3>Say yes</h3><p>The agents appear in a new section of the sidebar, each with its own chat and memory.</p></li>
-      <li><h3>Give the first job</h3><p>Write to the CTO. It asks the rest of the team itself and comes back with one answer.</p></li>
-    </ol>
-    <div class="stage">
-      <x-player data-n="onboard" data-f="1,2,3" data-ts="6000,3000,5000" data-crop data-caps="Floquet proposes the team|You say yes|The team is ready" data-alt="Floquet's chat in BB: you ask for a product team, Floquet proposes five agents with their models and creates them"></x-player>
+    <div class="build">
+      <form class="pick" hidden>
+        <fieldset class="seg" aria-label="Start from">
+          <button type="button" data-preset="product" aria-pressed="true">Product</button>
+          <button type="button" data-preset="personal" aria-pressed="false">Personal</button>
+        </fieldset>
+        <ul class="roles" data-models="Fable 5.2|Opus 5.6|Sonnet 5.6|GPT-6.3 Astra|Gemini 4 Neon"></ul>
+      </form>
+      <div class="out">
+        <p class="eyebrow">Your request to Floquet</p>
+        <p id="team-prompt" aria-live="polite">Make me a product team. CTO: architecture and what ships when, on Fable 5.2. CPO: what goes into each release, on Opus 5.6. Code Architect: estimates and code reviews, on Gemini 4 Neon. UX Designer: screens, checked on a phone, on Opus 5.6. Let them ask each other before they ask me. Show me the plan before you create anything.</p>
+        <button class="btn btn-main" type="button" data-copy="#team-prompt">Copy the request</button>
+      </div>
     </div>
-    <table class="models">
-      <caption>The model layout from the example. Change it with one message.</caption>
-      <thead><tr><th scope="col">Agent</th><th scope="col">Job</th><th scope="col">Model</th></tr></thead>
-      <tbody>
-        <tr><td>CTO</td><td>architecture, when it ships</td><td>Claude Fable 5.2</td></tr>
-        <tr><td>CPO</td><td>what goes into each release</td><td>Claude Opus 5.5</td></tr>
-        <tr><td>Product Manager</td><td>release notes, store page</td><td>Claude Opus 5.5</td></tr>
-        <tr><td>Code Architect</td><td>estimates, code reviews</td><td>Gemini 4 Neon</td></tr>
-        <tr><td>UX Designer</td><td>screens, checked at 390 px</td><td>Claude Opus 5.5</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section class="sec" id="features">
-  <div class="wrap">
-    <div class="sec-h">
-      <span class="eyebrow">One chat per agent</span>
-      <h2>One line in. A result card back.</h2>
-      <p>Write or dictate in the agent's chat. It hands the work to a background thread and the result comes back to the same chat, with tables, charts and files.</p>
-    </div>
-    <div class="stage"><x-player data-n="chat" data-f="0,1,2" data-ts="2000,6000,3000" data-caps="You ask Home|The answer with a chart|More work runs" data-alt="The Home agent's chat in BB: you ask about electricity this autumn and get a chart of kWh per month"></x-player></div>
-  </div>
-</section>
-
-<section class="sec" id="ask-each-other">
-  <div class="wrap">
-    <div class="sec-h">
-      <span class="eyebrow">Agents ask each other</span>
-      <h2>They ask each other first</h2>
-      <p>You ask Money if a February trip fits the budget. Money asks Family what the trip costs, then answers you once. Each exchange folds into one line you can open.</p>
-    </div>
-    <div class="stage"><x-player data-n="team" data-f="0,1,2" data-ts="2000,6000,6000" data-caps="You ask Money|It asks Family|One answer back" data-alt="The Money agent's chat in BB: it asks the Family agent what a Lisbon trip costs, then answers that the trip fits the February budget"></x-player></div>
-  </div>
-</section>
-
-<section class="sec" id="models">
-  <div class="wrap">
-    <div class="sec-h">
-      <span class="eyebrow">Background workers</span>
-      <h2>The right model for each job</h2>
-      <p>Each piece of work runs as its own BB thread on the model your rules pick. Here the Product Manager asks for release notes on Fable, a store banner on Codex and a second opinion on Gemini Neon. The review finds a problem, so it asks the Code Architect for the fix by itself.</p>
-    </div>
-    <div class="stage"><x-player data-n="models" data-f="1,2,3,4,6" data-ts="3500,5000,5000,6000,5000" data-caps="You ask the PM|Notes · Fable|Banner · Codex|Review · Gemini|It asks for the fix" data-alt="The Product Manager agent's chat in BB with three results from Fable, GPT and Gemini Neon, then a request to the Code Architect"></x-player></div>
   </div>
 </section>
 
 <section class="sec" id="routines">
-  <div class="wrap">
-    <div class="sec-h">
-      <span class="eyebrow">Routines and background</span>
+  <div class="wrap duo">
+    <div>
+      <span class="eyebrow">Routines</span>
       <h2>Work that runs without you</h2>
-      <p>Ask in words for a routine: every morning, every Friday, or when a thread fails. A routine does the work itself: it opens sites, signs in with your saved login, clicks and fills in forms. It tells you only what is new since the last run. The Background panel shows what runs now and what runs next.</p>
+      <p class="big">Ask in words: every morning, every Friday, or when a thread fails.</p>
+      <ul class="facts">
+        <li><b>It does the job</b> A routine opens sites, signs in with your saved login and fills in forms.</li>
+        <li><b>It reports only what is new</b> Each run remembers what it already told you.</li>
+        <li><b>You keep the last word</b> Messages to people, payments and destructive deletes still wait for you.</li>
+      </ul>
     </div>
-    <div class="stage"><x-player data-n="routines" data-phone data-pn="phone-routines-0" data-alt="The Car Sale agent in BB with its routines: a daily check of similar listings and a Friday list of viewings"></x-player></div>
-    <div class="stage"><x-player data-n="background" data-f="0,1" data-ts="3000,6000" data-caps="Family's chat|Background work" data-alt="The Family agent in BB with two hotel searches running in the background and a check-in routine next"></x-player></div>
+    <div class="phone"><img src="/f/phone-routines-0.webp" width="780" height="1688" alt="The Car Sale agent in BB on a phone with two routines: similar listings every day at 9:00 and Saturday's viewings every Friday" loading="lazy" decoding="async"></div>
   </div>
 </section>
 
 <section class="sec" id="new">
   <div class="wrap">
     <div class="sec-h">
-      <span class="eyebrow">New in 0.4 to 0.9</span>
-      <h2>More work done without you</h2>
-      <p>Releases about agents that finish the job on their own. <a href="/releases">See what you can do now</a>.</p>
+      <span class="eyebrow">Latest updates</span>
+      <h2>What is new</h2>
     </div>
-    <ul class="feats">
-      <li class="hot"><h3>New in 0.6 to 0.9: the whole request goes along</h3><p>Reply to a list, and the agent that does the work sees the same list and your exact words. Your own requests start at once, a model you name does the work, and an agent sends back a job that is not its own.</p></li>
-      <li><h3>New in 0.5: any language, sign-ins and downloads</h3><p>Write to agents in any language. A routine signs in to a site through 1Password, takes screenshots and downloads files by itself. Agents read your other threads for context and pass your words to each other.</p></li>
-      <li><h3>Routines that act</h3><p>A routine opens sites, signs in with your saved login, clicks, fills in forms and runs scripts, the same as when you ask. Say “run it again” and it does.</p></li>
-      <li><h3>Only what is new</h3><p>Each routine run remembers what it already told you and reports only what changed since the last run.</p></li>
-      <li><h3>Agents create agents</h3><p>Tell an agent you need a new one. It creates it, gives it a section, an emoji and the folders it may use, and sets it up for you.</p></li>
-      <li><h3>Workers ask for a second opinion</h3><p>Background work can ask another agent directly, for example a re-check by the Code Architect. The answer comes straight back into that work.</p></li>
-      <li><h3>A second model checks</h3><p>Work about money, a client or something to publish can be checked by a second model before you see it. The card says what it found.</p></li>
-      <li><h3>Full answers between agents</h3><p>An agent gets another agent's answer whole, up to 30,000 characters, not a cut-off summary.</p></li>
-      <li><h3>Steps only you can do</h3><p>When work needs you to pay, sign or call someone, the agent does the rest and leaves one card with Done and Snooze.</p></li>
-      <li><h3>See everything at once</h3><p>Threads by agent, live steps in Background work, one summary across all agents, drag to reorder and one switch to pause all routines.</p></li>
-      <li class="soon"><h3>Coming soon: instant triggers</h3><p>An agent that wakes up the moment a message arrives in Telegram, WhatsApp or Gmail.</p></li>
+    <ul class="ups">
+      <li class="up"><span class="v">0.11.4</span><h3>Agent exchanges in one row</h3><p>When one agent asks another, the request and the reply stay together in one row that opens in place.</p></li>
+      <li class="up"><span class="v">0.11.4</span><h3>All work in one overview</h3><p>See running, waiting and failed work across all agents, and retry or close it there.</p></li>
+      <li class="up"><span class="v">0.11.3</span><h3>Routines run with fewer approvals</h3><p>An agent can approve routine technical steps of its own scheduled routines. Messages to people, money, publishing private data and destructive deletes still wait for you.</p></li>
     </ul>
-  </div>
-</section>
-
-<section class="sec" id="switcher">
-  <div class="wrap">
-    <div class="sec-h">
-      <span class="eyebrow">Agent switcher</span>
-      <h2>Any agent, two keystrokes</h2>
-      <p>Press <kbd><span class="modk">⌘</span></kbd> <kbd>K</kbd>, type a few letters and press Enter. Tab searches all your BB threads instead.<span class="desk-only"> It works on this page too.</span></p>
-    </div>
-    <div class="stage"><x-player data-n="cmdk" data-f="0,2,3" data-ts="2000,3500,4000" data-caps="In the CTO's chat|⌘K, type “gr”|Enter: Groceries" data-alt="The Cmd+K agent switcher in BB: typing gr opens the Groceries agent"></x-player></div>
+    <p class="more"><a href="/releases">See this week's release →</a></p>
   </div>
 </section>
 
@@ -232,24 +237,14 @@
     <div class="sec-h">
       <span class="eyebrow">Install</span>
       <h2>Agents runs inside BB</h2>
-      <p><a href="https://getbb.app">BB</a> is a free, open-source app for macOS, Windows and Linux that runs coding agents such as Claude Code, Codex, Cursor and Gemini as threads. Agents is a plugin for it. Four steps:</p>
+      <p><a href="https://getbb.app">BB</a> is a free, open-source app for macOS, Windows and Linux that runs coding agents such as Claude Code, Codex, Cursor and Gemini. Agents is a plugin for it.</p>
     </div>
     <ol class="inst">
-      <li><h3>Get BB</h3><p>Download it from <a href="https://getbb.app">getbb.app</a>, or run it from a terminal:</p><div class="code"><code id="c1">npx bb-app@latest</code><button type="button" data-copy="#c1">Copy</button></div></li>
+      <li><h3>Get BB</h3><p>Download it from <a href="https://getbb.app">getbb.app</a>, or run it from a terminal:</p><div class="code"><code id="c1">npx bb-app@latest</code><button type="button" data-copy="#c1" aria-label="Copy the command that runs BB">Copy</button></div></li>
       <li><h3>Connect a model</h3><p>Open BB and sign in to a provider you already pay for, such as Claude Code or Codex. Agents uses the same subscriptions.</p></li>
-      <li><h3>Install Agents</h3><p>Open <a href="https://getbb.app/marketplace/agents">Agents in the BB Marketplace</a> and press Install. Or paste this into a terminal:</p><div class="code"><code id="c2">bb plugin install git:https://github.com/denya/bb-plugin-agents.git@main --yes</code><button type="button" data-copy="#c2">Copy</button></div></li>
-      <li><h3>Open it</h3><p>Click the <b>Agents</b> icon (the robot) in BB's left rail. Floquet, your first agent, is waiting. Try the Friday routine below.</p><img class="rail" src="/f/rail.webp" width="420" height="360" alt="BB's left rail with the Agents icon selected and the agent list next to it" loading="lazy" decoding="async"></li>
+      <li><h3>Install Agents</h3><p>Open <a href="https://getbb.app/marketplace/agents">Agents in the BB Marketplace</a> and press Install. Or paste this into a terminal:</p><div class="code"><code id="c2">bb plugin install git:https://github.com/denya/bb-plugin-agents.git@main --yes</code><button type="button" data-copy="#c2" aria-label="Copy the command that installs Agents">Copy</button></div></li>
+      <li><h3>Give Floquet the first job</h3><p>Click the robot icon in BB's left rail. Paste your team request from above, or start with one Friday routine:</p><div class="code"><code id="friday-prompt">Create a routine called Friday release digest. Run it every Friday at 4 pm local time. Read this project’s Git tags and release notes for the past seven days. For each release, give me the version, date and one sentence on what changed for users. Link to the release or cite its tag. If nothing shipped, say “No releases this week.” Post the digest only in this chat. Run it once now so I can check the format.</code><button type="button" data-copy="#friday-prompt" aria-label="Copy the Friday routine">Copy</button></div></li>
     </ol>
-  </div>
-</section>
-
-<section class="sec" id="friday">
-  <div class="narrow">
-    <div class="sec-h">
-      <h2>Start in 2 minutes: one agent, one Friday routine</h2>
-      <p>Open your project in BB and paste this into Floquet’s chat. You only need the first agent.</p>
-    </div>
-    <div class="code"><code id="friday-prompt">Create a routine called Friday release digest. Run it every Friday at 4 pm local time. Read this project’s Git tags and release notes for the past seven days. For each release, give me the version, date and one sentence on what changed for users. Link to the release or cite its tag. If nothing shipped, say “No releases this week.” Post the digest only in this chat. Run it once now so I can check the format.</code><button type="button" data-copy="#friday-prompt" aria-label="Copy Friday routine">Copy</button></div>
   </div>
 </section>
 
@@ -295,14 +290,7 @@
       <li id="s8"><a href="https://grok.com/product/bot/changelog">Release notes 1.0.1</a>, 11 Nov 2026: Team, Enterprise and Ultra plans</li>
       <li id="s9"><a href="https://grok.com/product/bot/changelog">Release notes 1.3.0</a>, 24 Nov 2026</li>
     </ol>
-    <h3 style="margin-top:40px">What Grok Bot shipped in the last two weeks</h3>
-    <ul class="news">
-      <li><span>1 Dec 2026</span>1.6.0: steadier routines and voice calls</li>
-      <li><span>30 Nov 2026</span>1.4.0: routines that start on events, routines that buy within a spending limit, data-broker opt-outs</li>
-      <li><span>24 Nov 2026</span>1.3.0: smarter Slack Bots, restock alerts, organisation controls, an Ashby connector</li>
-      <li><span>18 Nov 2026</span>1.2.3: per-tool permissions for connectors, routine reconnect cards</li>
-    </ul>
-    <p class="src" style="padding:0;margin-top:14px">Source: <a href="https://grok.com/product/bot/changelog">Grok Bot release notes</a>, read 2 Dec 2026. Grok Bot belongs to its owner; this page is not affiliated with it.</p>
+    <p class="src" style="padding:0;margin-top:14px">Grok Bot belongs to its owner; this page is not affiliated with it.</p>
   </div>
 </section>
 
@@ -321,9 +309,9 @@
 
 <section class="cta">
   <div class="wrap">
-    <h2>Ask for a team tonight.<br>Wake up to results.</h2>
-    <p>Install BB, add Agents, and tell Floquet what team you need.</p>
-    <div class="btns"><a class="btn btn-main" href="https://getbb.app/marketplace/agents">Install from BB Marketplace</a><a class="btn" href="#install">How to install</a></div>
+    <h2>Ask one agent tonight</h2>
+    <p>Install BB, add Agents and tell Floquet what team you need.</p>
+    <div class="btns"><a class="btn btn-main" href="https://getbb.app/marketplace/agents">Install from BB Marketplace</a><a class="btn" href="https://github.com/denya/bb-plugin-agents">View on GitHub</a></div>
   </div>
 </section>
 </main>
@@ -341,21 +329,26 @@
   </div>
 </footer>
 
-<dialog class="k" aria-label="Jump to">
+<dialog class="k" aria-label="Search this page">
   <input type="text" placeholder="Type an agent or a topic…" aria-label="Search this page">
   <ul>
-    <li data-k="floquet onboarding team create start"><a href="#start">Floquet · ask for a team<small>Get started</small></a></li>
-    <li data-k="home chat result chart"><a href="#features">Home · one chat per agent<small>Features</small></a></li>
-    <li data-k="money family ask each other"><a href="#ask-each-other">Money · agents ask each other<small>Features</small></a></li>
-    <li data-k="product manager pm models fable codex gemini workers"><a href="#models">Product Manager · the right model for each job<small>Features</small></a></li>
-    <li data-k="routines background schedule"><a href="#routines">Routines and background<small>Features</small></a></li>
-    <li data-k="new 0.4 0.5 0.6 0.9 features"><a href="#new">New in 0.4 to 0.9<small>Features</small></a></li>
-    <li data-k="releases changelog version 0.11.4 0.11.3 0.11.2 0.11.1 0.11.0 0.11 0.10.6 0.10.5 0.10.4 0.10.3 0.10.2 0.10.1 0.10.0 0.9 0.9.14 0.9.13 0.9.12 0.9.11 0.9.10 0.9.9 0.9.8 0.9.7 0.9.6 0.9.5 0.9.4 0.5 0.5.33 0.4 0.4.8"><a href="/releases">Release log<small>Releases</small></a></li>
-    <li data-k="switcher cmd k agent search"><a href="#switcher">Agent switcher, ⌘K<small>Features</small></a></li>
-    <li data-k="install bb get"><a href="#install">Install BB and Agents<small>Install</small></a></li>
-    <li data-k="grok compare"><a href="#compare">Agents vs Grok Bot<small>Compare</small></a></li>
+    <li data-k="cto offline product team question ask"><a href="#p-product">🧠 CTO · asks the product team<small>Chat</small></a></li>
+    <li data-k="estimate offline sync review"><a href="#x-architect">📐 Code Architect · how big is offline sync<small>Exchange</small></a></li>
+    <li data-k="scope release interviews product officer"><a href="#x-cpo">🎯 CPO · what goes into January<small>Exchange</small></a></li>
+    <li data-k="design banner screen"><a href="#x-designer">🎨 UX Designer · what the user sees<small>Exchange</small></a></li>
+    <li data-k="budget lisbon trip personal"><a href="#p-personal">💶 Money · can we afford Lisbon<small>Chat</small></a></li>
+    <li data-k="lisbon trip cost travel"><a href="#x-family">🧭 Family · what the trip costs<small>Exchange</small></a></li>
+    <li data-k="bills electricity"><a href="#x-home">🏠 Home · the bills in February<small>Exchange</small></a></li>
+    <li data-k="floquet team create builder prompt models fable opus gemini astra"><a href="#start">Ask for your own team<small>Section</small></a></li>
+    <li data-k="routines background schedule phone"><a href="#routines">Routines<small>Section</small></a></li>
+    <li data-k="releases changelog version new updates 0.11.4 0.11.3"><a href="/releases">What is new<small>Releases</small></a></li>
+    <li data-k="install terminal command marketplace"><a href="#install" data-copy="#c2">Copy the install command<small>Copy</small></a></li>
+    <li data-k="friday routine digest prompt"><a href="#install" data-copy="#friday-prompt">Copy the Friday routine<small>Copy</small></a></li>
+    <li data-k="grok compare"><a href="#compare">Agents vs Grok Bot<small>Section</small></a></li>
+    <li data-k="free price data code questions"><a href="#faq">Questions before you install<small>Section</small></a></li>
     <li data-k="github source code"><a href="https://github.com/denya/bb-plugin-agents">GitHub<small>↗</small></a></li>
   </ul>
+  <p class="none" hidden>Nothing found. Try “CTO”, “budget” or “install”.</p>
 </dialog>
 <script src="/app.js" defer></script>
 </body>
