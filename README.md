@@ -22,6 +22,7 @@ The films, the chat and the screenshot show a demo workspace with made-up agents
 | `src/static/` | Files copied to the site root: `_headers`, `404.html`, `robots.txt`, `sitemap.xml`, icons, `og.png`. |
 | `og.html` | Source of the social preview image `og.png`. |
 | `build.mjs` | Builds `dist/`. |
+| `worker.js` | Answers byte-range requests for `/v/*`: Safari needs them to play video. Everything else is a plain static asset. |
 | `wrangler.jsonc` | Cloudflare Worker config: assets from `dist/`, custom domain `bb-agents.denyamsk.com`. |
 
 ## Work on it
