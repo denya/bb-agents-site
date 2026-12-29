@@ -2,7 +2,8 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "bb-agents-landing",
   "compatibility_date": "2026-11-01",
-  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
+  "main": "worker.js",
+  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/v/*"] },
   "routes": [{ "pattern": "bb-agents.denyamsk.com", "custom_domain": true }],
   "workers_dev": false,
   "observability": { "enabled": false }
