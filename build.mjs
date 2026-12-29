@@ -11,24 +11,18 @@ await rm(dist, { recursive: true, force: true }); await mkdir(dist, { recursive:
 const css = (await readFile(src + "styles.css", "utf8")).replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s*\n\s*/g, "").replace(/\s*([{};:,>])\s*/g, "$1").replace(/;}/g, "}");
 for (const page of ["index", "releases"]) {
 let html = await readFile(`${src}${page}.html`, "utf8");
-html = html.replace(/<x-player ([^>]*)><\/x-player>/g, (_, attrs) => {
+// <x-film>: a muted film with its own still picture per layout; app.js plays it when it is on screen.
+html = html.replace(/<x-film ([^>]*)><\/x-film>/g, (_, attrs) => {
   const a = Object.fromEntries([...attrs.matchAll(/data-([a-z]+)(?:="([^"]*)")?/g)].map((m) => [m[1], m[2] ?? true]));
-  const caps = (a.caps || "").split("|");
-  // Desk frames are 2240x1330 (2x of the 1120 px stage); the onboarding crop is 1178x1748.
-  const cw = a.n === "onboard" ? 1178 : 1792, ch = a.n === "onboard" ? 1748 : 1520;
-  const fs = a.phone ? a.pn.split(",") : a.f.split(","), pfs = (a.pf || a.f || "").split(",");
-  const pics = fs.map((f, i) => {
-    const eager = a.eager && i === 0;
-    const ts = (a.ts || "").split(",");
-    const t = fs.length > 1 ? ` data-t="${ts[i] || (i === 0 ? 2000 : 4000)}"` : "";
-    const img = a.phone
-      ? `<img src="/f/${f}.webp" width="780" height="1688"`
-      : `<source media="(max-width:900px)" srcset="/f/phone-${a.n}-${pfs[i]}.webp" width="780" height="1688"><img src="/f/desk-${a.n}-${f}${a.crop ? "-c" : ""}.webp" width="${a.crop ? cw : 2240}" height="${a.crop ? ch : 1330}"`;
-    return `<picture${i === 0 ? ' class="on"' : ""}${t} data-cap="${caps[i] || ""}">${img} alt="${i === 0 ? a.alt : ""}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
-  }).join("");
-  const steps = fs.length > 1 ? '<div class="steps" role="group" aria-label="Steps"></div>' : "";
-  return `<div class="player"${fs.length > 1 ? " data-player" : ""}><div class="win${a.phone ? " ph" : ""}${a.crop ? " crop" : ""}${a.n === "onboard" ? " tall" : ""}"${a.crop ? ` style="--ar:${cw}/${ch}"` : ""}><div class="scr">${pics}</div></div>${steps}</div>`;
+  const load = a.eager ? 'fetchpriority="high"' : 'loading="lazy"';
+  return `<div class="film" data-film style="--ar:${a.w}/${a.h};--tar:${a.tw}/${a.th}"><div class="scr">`
+    + `<picture><source media="(max-width:700px)" srcset="/f/${a.n}-tall.webp" width="${a.tw}" height="${a.th}"><img src="/f/${a.n}.webp" width="${a.w}" height="${a.h}" alt="${a.alt}" ${load} decoding="async"></picture>`
+    + `<video muted loop playsinline controls preload="none" aria-label="${a.alt}"><source media="(max-width:700px)" src="/v/${a.n}-tall.mp4" type="video/mp4"><source src="/v/${a.n}.mp4" type="video/mp4"></video></div>`
+    + `<div class="ctl" hidden><button type="button" data-play>Pause</button>${a.sound ? '<button type="button" data-sound aria-pressed="false">Play with sound</button>' : ""}</div></div>`;
 });
+// The home page shows the three main updates: a new one pushes the oldest out.
+const ups = html.split('<li class="up">').length - 1;
+if (page === "index" && ups !== 3) throw new Error(`The home page must show exactly 3 updates, found ${ups}`);
 html = html.replace("/*CSS*/", css).replace(/<!--[\s\S]*?-->\n?/g, "");
 if (GA_ID) {
   html = html.replace("</head>", `${gaTag}\n</head>`)
@@ -42,6 +36,7 @@ console.log("built", page, html.length, "bytes html");
 }
 await cp(src + "app.js", dist + "app.js");
 await cp(src + "f", dist + "f", { recursive: true });
+await cp(src + "v", dist + "v", { recursive: true });
 await cp(src + "fonts", dist + "fonts", { recursive: true });
 await cp(src + "static", dist, { recursive: true });
 await writeFile(

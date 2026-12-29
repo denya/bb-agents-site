@@ -7,16 +7,18 @@ BB. The plugin itself lives in its own repository; this one holds only the site.
 It is a static page: plain HTML, CSS and a little JavaScript, no framework.
 Cloudflare Workers serves the built files as static assets.
 
-The screenshots show a demo workspace with made-up agents and data.
+The films, the chat and the screenshot show a demo workspace with made-up agents and data.
 
 ## Layout
 
 | Path | What it is |
 |---|---|
-| `src/index.html` | The page. `build.mjs` inlines `styles.css` into it. |
-| `src/releases.html` | The release log at `/releases`: one entry per milestone (0.5, 0.4, 0.2–0.3), newest first, written as user scenarios (what a person can now do and how), each with an illustration. Technical, safety-only and approval-plumbing changes stay in the plugin's CHANGELOG; replaced behaviour shows only its final state (owner, 2026-12-02). Built the same way. |
-| `src/styles.css`, `src/app.js` | Styles and the small script (copy buttons, search). |
-| `src/f/`, `src/fonts/` | Screenshots (WebP: desk 2240×1330, phone 780×1688, taken on the demo stand with made-up agents only) and the self-hosted font. |
+| `src/index.html` | The page. `build.mjs` inlines `styles.css` into it. "What is new" holds exactly the three main updates of the latest versions: a new one replaces the oldest, and the build fails on any other number. |
+| `src/releases.html` | `/releases`: what a person can newly do since last week, newest first (owner, 2026-12-29). Fixes, quota, recovery and accounting work and older versions stay in the plugin's CHANGELOG. |
+| `src/styles.css`, `src/app.js` | Styles and the small script (films, the scripted chat, the team request, copy buttons, search). |
+| `src/f/`, `src/fonts/` | Still pictures of the films, one phone screenshot (780×1688, made-up agents only) and the self-hosted font. |
+| `src/v/` | The films: `film` (home page) and `row` (`/releases`), each in a wide and a tall cut. Built from `video/`. |
+| `video/` | Source of the films, see [video/README.md](video/README.md). Not part of the site. |
 | `src/static/` | Files copied to the site root: `_headers`, `404.html`, `robots.txt`, `sitemap.xml`, icons, `og.png`. |
 | `og.html` | Source of the social preview image `og.png`. |
 | `build.mjs` | Builds `dist/`. |
